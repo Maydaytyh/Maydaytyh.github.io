@@ -3,29 +3,8 @@
 
   const root = document.documentElement;
   const isChinese = root.lang.toLowerCase().startsWith("zh");
-  const locale = isChinese ? "zh" : "en";
 
-  const workLinks = {
-    selfg: {
-      paper: "https://aclanthology.org/2026.findings-acl.177/",
-    },
-    compkbqa: {
-      paper: "https://aclanthology.org/2025.emnlp-main.16/",
-    },
-    grvkbqa: {
-      paper: "https://aclanthology.org/2025.findings-emnlp.141/",
-    },
-    graphkbqa: {
-      paper: "https://aclanthology.org/2024.findings-emnlp.699/",
-    },
-    factor: {},
-    toolagent: {},
-    badcase: {},
-    traj2task: {},
-    harness: {},
-  };
-
-  // Theme management
+  // Theme management (progressively revealed only when JS runs)
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const themeToggle = document.getElementById("theme-toggle");
   const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -33,20 +12,21 @@
   const applyTheme = (theme, persist) => {
     root.dataset.theme = theme;
     if (themeMeta) {
-      themeMeta.setAttribute("content", theme === "dark" ? "#131416" : "#fcfcfa");
+      themeMeta.setAttribute("content", theme === "dark" ? "#121316" : "#fcfcfa");
     }
     if (themeToggle) {
-      const nextLabel =
+      themeToggle.hidden = false;
+      themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+      themeToggle.setAttribute(
+        "title",
         theme === "dark"
           ? isChinese
-            ? "切换至浅色模式"
-            : "Switch to light mode"
+            ? "当前深色模式，点击切换浅色"
+            : "Dark mode on; click for light mode"
           : isChinese
-          ? "切换至深色模式"
-          : "Switch to dark mode";
-      themeToggle.setAttribute("aria-label", nextLabel);
-      themeToggle.setAttribute("title", nextLabel);
-      themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+          ? "当前浅色模式，点击切换深色"
+          : "Light mode on; click for dark mode"
+      );
     }
     if (persist) {
       try {
@@ -76,29 +56,30 @@
     }
   });
 
-  // Enhance inline work links
-  document.querySelectorAll(".work-link[data-work]").forEach((element) => {
-    const links = workLinks[element.dataset.work] || {};
-    const href = links.paper || links.project || links.code;
-    if (href && element.tagName === "A") {
-      element.href = href;
-      element.target = "_blank";
-      element.rel = "noopener noreferrer";
-      return;
-    }
-    if (!href) {
-      element.removeAttribute("href");
-      element.classList.add("no-link");
-    }
-  });
-
-  // Preserve anchor hash across language toggle
+  // Keep language toggle href synchronized with current hash
   const languageSwitch = document.querySelector(".lang-switch");
   if (languageSwitch) {
-    languageSwitch.addEventListener("click", () => {
-      if (window.location.hash) {
-        languageSwitch.href = `${languageSwitch.pathname}${window.location.hash}`;
-      }
+    const baseHref = languageSwitch.getAttribute("href") || "/";
+    const syncLangHash = () => {
+      const hash = window.location.hash;
+      const valid =
+        hash &&
+        /^#(top|research|exp|edu|pub|misc|work-[a-z0-9-]+|pub-[a-z0-9-]+)$/.test(
+          hash
+        );
+      languageSwitch.setAttribute("href", valid ? `${baseHref}${hash}` : baseHref);
+    };
+    syncLangHash();
+    window.addEventListener("hashchange", syncLangHash);
+  }
+
+  // Close mobile TOC after choosing a section
+  const mobileToc = document.querySelector(".mobile-toc");
+  if (mobileToc) {
+    mobileToc.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileToc.open = false;
+      });
     });
   }
 })();

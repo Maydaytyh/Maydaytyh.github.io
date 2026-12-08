@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>田宇航｜大模型后训练与 Agent 自进化研究</title>
-  <meta name="description" content="田宇航，北京理工大学计算机学院博士研究生、美团 LongCat 基座团队研究工程师，研究大模型后训练、可验证强化学习、Agent 自进化与结构化推理。">
+  <title>田宇航｜大模型后训练、可验证奖励与 Agent 自进化</title>
+  <meta name="description" content="田宇航，北京理工大学计算机学院博士研究生、美团 LongCat 基座团队研究工程师，研究大模型后训练、可验证强化学习、细粒度信用分配与 Agent 自进化。">
   <meta name="theme-color" content="#fcfcfa">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317191c'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='28' font-weight='600' fill='%23fcfcfa'%3EYT%3C/text%3E%3C/svg%3E">
 
@@ -17,45 +17,43 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="田宇航的个人主页">
-  <meta property="og:title" content="田宇航｜大模型后训练与 Agent 自进化研究">
-  <meta property="og:description" content="研究大模型后训练、可验证强化学习、Agent 自进化与结构化推理。">
+  <meta property="og:title" content="田宇航｜大模型后训练、可验证奖励与 Agent 自进化">
+  <meta property="og:description" content="研究大模型后训练、可验证强化学习、细粒度信用分配与 Agent 自进化。">
   <meta property="og:url" content="https://maydaytyh.github.io/zh/">
   <meta property="og:image" content="https://maydaytyh.github.io/assets/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="田宇航的个人学术主页">
+  <meta property="og:image:alt" content="田宇航个人主页预览卡片（英文版：LLM Post-training, Verifiable Rewards, Self-Evolving Agents）">
   <meta property="profile:first_name" content="Yuhang">
   <meta property="profile:last_name" content="Tian">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="田宇航｜大模型后训练与 Agent 自进化研究">
-  <meta name="twitter:description" content="研究大模型后训练、可验证强化学习、Agent 自进化与结构化推理。">
+  <meta name="twitter:title" content="田宇航｜大模型后训练、可验证奖励与 Agent 自进化">
+  <meta name="twitter:description" content="研究大模型后训练、可验证强化学习、细粒度信用分配与 Agent 自进化。">
   <meta name="twitter:image" content="https://maydaytyh.github.io/assets/og-home.jpg">
-  <meta name="twitter:image:alt" content="田宇航的个人学术主页">
+  <meta name="twitter:image:alt" content="田宇航个人主页预览卡片（英文版：LLM Post-training, Verifiable Rewards, Self-Evolving Agents）">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": "https://maydaytyh.github.io/zh/#person",
+    "@id": "https://maydaytyh.github.io/#person",
     "name": "田宇航",
     "alternateName": "Yuhang Tian",
     "url": "https://maydaytyh.github.io/zh/",
     "image": "https://maydaytyh.github.io/assets/profile.jpg",
     "email": "mailto:maydaytyh@gmail.com",
     "jobTitle": ["博士研究生", "大模型研究工程师"],
-    "affiliation": [
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "北京理工大学",
-        "alternateName": "Beijing Institute of Technology"
-      },
-      {
-        "@type": "Organization",
-        "name": "美团",
-        "alternateName": "Meituan"
-      }
-    ],
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "北京理工大学",
+      "alternateName": "Beijing Institute of Technology"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "美团 LongCat 基座团队",
+      "alternateName": "Meituan LongCat foundation-model team"
+    },
     "sameAs": [
       "https://scholar.google.com/citations?user=r6HvwsEAAAAJ",
       "https://github.com/Maydaytyh"
@@ -87,16 +85,26 @@
 
   <nav aria-label="主导航">
     <div class="wrap">
-      <a class="me" href="/zh/">田宇航</a>
-      <a href="#research">研究</a>
-      <a href="#exp">经历</a>
-      <a href="#edu">教育</a>
-      <a href="#pub">论文</a>
-      <a href="#misc">其他</a>
+      <a class="me" href="#top" aria-label="田宇航，返回顶部">田宇航</a>
+      <a class="nav-sec" href="#research">研究</a>
+      <a class="nav-sec" href="#exp">经历</a>
+      <a class="nav-sec" href="#edu">教育</a>
+      <a class="nav-sec" href="#pub">论文</a>
+      <a class="nav-sec" href="#misc">其他</a>
       <a class="navblog" href="/blog/">Blog ↗</a>
       <div class="nav-controls">
+        <details class="mobile-toc">
+          <summary>目录</summary>
+          <div class="mobile-toc-panel">
+            <a href="#research">研究</a>
+            <a href="#exp">经历</a>
+            <a href="#edu">教育</a>
+            <a href="#pub">论文</a>
+            <a href="#misc">其他</a>
+          </div>
+        </details>
         <a class="lang-switch" href="/" lang="en" hreflang="en" aria-label="切换至英文版">EN</a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" hidden>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
@@ -105,7 +113,7 @@
   </nav>
 
   <main id="main-content" tabindex="-1">
-    <header>
+    <header id="top">
       <div class="wrap">
         <div class="top">
           <div class="top-copy">
@@ -113,19 +121,18 @@
             <p class="affiliation">
               <span class="org-chip"><img class="org-logo org-logo-sm org-logo--plate" src="/assets/logos/bit.png" alt="" width="16" height="16">北京理工大学计算机学院</span>
               <span class="aff-sep" aria-hidden="true">·</span>
-              <span class="org-chip"><img class="org-logo org-logo-sm" src="/assets/logos/meituan.png" alt="" width="16" height="16"><img class="org-logo org-logo-sm org-logo--plate" src="/assets/logos/longcat.png" alt="" width="16" height="16">美团 LongCat 基座团队</span>
+              <span class="org-chip"><img class="org-logo org-logo-sm" src="/assets/logos/meituan.png" alt="" width="16" height="16">美团 LongCat 基座团队</span>
             </p>
           </div>
-          <img class="photo" src="/assets/profile.jpg" width="108" height="136" alt="田宇航的个人照片" decoding="async">
+          <img class="photo" src="/assets/profile.jpg" width="100" height="126" alt="田宇航的个人照片" decoding="async">
         </div>
 
         <div class="bio">
           <p class="lead">
-            北京理工大学计算机学院博士研究生（导师：<strong>宋丹丹教授</strong>），目前在美团
-            <strong>LongCat 基座团队</strong>从事大模型后训练研究。
+            计算机科学与技术博士研究生（导师：<strong>宋丹丹教授</strong>），目前从事大模型后训练研究。
           </p>
           <p>
-            研究聚焦大模型后训练、可验证强化学习与 Agent 自进化——探索如何将模型的失败与执行轨迹，自动转化为定向训练信号与可验证评测基准。
+            研究聚焦大模型后训练、可验证强化学习与 Agent 自进化——探索如何把模型的失败与执行轨迹，自动转化为定向训练信号与可验证评测基准。
           </p>
         </div>
 
@@ -143,18 +150,19 @@
             GitHub
           </a>
         </div>
+        <p class="print-contact">maydaytyh@gmail.com · https://maydaytyh.github.io/zh/ · github.com/Maydaytyh</p>
       </div>
     </header>
 
-    <section id="research" aria-labelledby="research-title">
+    <section id="research" aria-labelledby="research-heading">
       <div class="wrap">
-        <h2 id="research-title">研究主线 <span class="section-kicker" lang="en">Research</span></h2>
+        <h2 id="research-heading">研究主线</h2>
 
         <article class="theme">
           <span class="number" aria-hidden="true">01</span>
           <h3>从执行反馈构建自进化闭环</h3>
           <p>
-            线上失败日志与 Agent 执行轨迹蕴含高价值监督，却常止步于离线分析。我构建端到端闭环，将其自动转化为定向模型更新（<a class="work-link" data-work="badcase">Bad Case 自动修复</a>）、可验证评测与 RL 任务（<a class="work-link" data-work="traj2task">Trajectory2Task</a>），或在冻结模型下直接演化外部工具与中间件（<a class="work-link" data-work="harness">Auto Harness</a>）。
+            线上失败与 Agent 执行轨迹常止步于离线分析。我构建端到端闭环，将其转化为定向模型更新（<a class="work-link" href="#work-badcase">Bad Case 自动修复</a>）、可验证评测与 RL 任务（<a class="work-link" href="#work-traj2task">Trajectory2Task</a>），以及冻结模型下的外部工具演化（<a class="work-link" href="#work-harness">Auto Harness</a>）。
           </p>
         </article>
 
@@ -162,8 +170,8 @@
           <span class="number" aria-hidden="true">02</span>
           <h3>可验证奖励与细粒度信用分配</h3>
           <p>
-            程序化验证能回答「对不对」，却未必定位「错在哪里」。我的工作探索多层级信用分配：包括
-            <a class="work-link" data-work="factor">FACTOR</a>（AAAI 2027）的时序差分动作归因与均值守恒 token 分配、<a class="work-link" data-work="toolagent">ToolAgent-RL</a> 的决策级可验证奖励，以及后训练中的 Token Mask 精准定位。
+            程序化验证能回答「对不对」，却未必定位「错在哪里」。我的工作覆盖多层级信用分配：包括
+            <a class="work-link" href="#pub-factor">FACTOR</a>（AAAI 2027）的时序差分动作归因与均值守恒 token 分配、<strong>ToolAgent-RL</strong> 的决策级可验证奖励，以及后训练中的 Token Mask 精准定位。
           </p>
         </article>
 
@@ -172,64 +180,64 @@
           <h3>结构化推理与可执行验证</h3>
           <p>
             相比直接生成答案，我更关注生成可由执行器检验的中间结构。相关工作包括
-            <a class="work-link" data-work="compkbqa">CompKBQA</a>、<a class="work-link" data-work="grvkbqa">GRV-KBQA</a> 与 <a class="work-link" data-work="selfg">SELF-KBQA</a>，围绕任务分解、结构与语义解耦验证及子图证据压缩提升可执行查询生成能力。
+            <a class="work-link" href="https://aclanthology.org/2025.emnlp-main.16/" target="_blank" rel="noopener noreferrer">CompKBQA</a>、<a class="work-link" href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">GRV-KBQA</a> 与 <a class="work-link" href="https://aclanthology.org/2026.findings-acl.177/" target="_blank" rel="noopener noreferrer">SELF-KBQA</a>，围绕任务分解、结构与语义解耦验证及子图证据压缩提升可执行查询生成能力。
           </p>
         </article>
       </div>
     </section>
 
-    <section id="exp" aria-labelledby="exp-title">
+    <section id="exp" aria-labelledby="experience-heading">
       <div class="wrap">
-        <h2 id="exp-title">经历 <span class="section-kicker" lang="en">Experience</span></h2>
+        <h2 id="experience-heading">经历</h2>
 
         <article class="job">
           <div class="job-heading">
-            <div class="job-org">
-              <img class="org-logo" src="/assets/logos/meituan.png" alt="美团" width="20" height="20">
+            <h3 class="job-org">
+              <img class="org-logo" src="/assets/logos/meituan.png" alt="" width="20" height="20">
               美团
               <span class="org-div" aria-hidden="true">｜</span>
-              <span class="org-sub"><img class="org-logo org-logo--plate" src="/assets/logos/longcat.png" alt="LongCat" width="20" height="20">LongCat 基座团队</span>
-            </div>
-            <div class="date">2026.05 – 至今</div>
+              <span class="org-sub"><img class="org-logo org-logo--plate" src="/assets/logos/longcat.png" alt="" width="20" height="20">LongCat 基座团队</span>
+            </h3>
+            <p class="date"><time datetime="2026-05">2026.05</time> – 至今</p>
           </div>
-          <div class="job-role">大模型研究工程师</div>
+          <p class="job-role">大模型研究工程师</p>
 
-          <div class="work">
-            <div class="work-title">回流 Bad Case 自动修复 <span class="role-badge">端到端负责</span></div>
+          <div class="work" id="work-badcase">
+            <h4 class="work-title">回流 Bad Case 自动修复 <span class="role-badge">端到端负责</span></h4>
             <p>
-              端到端构建回流 Bad Case 自动修复闭环，结合自动可执行 Grader、<strong>Token Mask</strong>（仅在违规位置保留梯度）与首个错误 Token 负优势补偿。小 Batch 仅 <span class="metric">8 条输入</span>即达约 <span class="metric">99%</span> 修复率；JSON 同数据 20 步训练较整段奖惩由 <span class="metric">85.78% 提至 99.67%（+13.89 pp）</span>，多 Case 联合训练无通用能力退化。
+              构建多轮自动修复闭环：自动生成可执行 Grader 计算 GRPO 组内优势，通过 <strong>Token Mask</strong> 仅在违规位置保留梯度、不惩罚合法输出，并对全错组执行首个错误 Token 负优势补偿。小 Batch 仅 <span class="metric">8 条输入</span>即达约 <span class="metric">99%</span> 修复率；JSON 同数据 20 步训练较整段奖惩由 <span class="metric">85.78% 提至 99.67%（+13.89 pp）</span>，多 Case 联合训练在通用评测上无退化。
             </p>
           </div>
 
-          <div class="work">
-            <div class="work-title">AI Coding 场景 Trajectory2Task</div>
+          <div class="work" id="work-traj2task">
+            <h4 class="work-title">AI Coding 场景 Trajectory2Task</h4>
             <p>
-              面向 <span class="metric">16 万+</span> AI Coding 回流轨迹构建端到端 <strong>Harbor Task</strong> 合成链路，结合质量/安全门禁、快照环境还原、前置 <strong>Baseline=0 &amp; Oracle=1</strong> 沙盒双门禁与 <strong>Pass@k</strong> 区分度审计。兼顾高质量工程轨迹后有效召回率由 <span class="metric">26% 提至 53%（+27 pp）</span>，规模化沉淀 <span class="metric">千余道</span>离线可验证评测与 RL 任务。
+              面向 <span class="metric">16 万+</span> AI Coding 回流轨迹构建 <strong>Harbor Task</strong> 自动合成链路，结合质量/安全门禁、快照环境还原、前置 <strong>Baseline=0 &amp; Oracle=1</strong> 沙盒双门禁与 <strong>Pass@k</strong> 区分度审计。从跨轮 Bad Case 扩展至兼顾高质量工程轨迹后，有效任务召回率由 <span class="metric">26% 提至 53%（+27 pp）</span>，构建 <span class="metric">千余道</span>离线可验证评测与 RL 任务。
             </p>
           </div>
 
-          <div class="work">
-            <div class="work-title">Auto Harness｜固定模型的 Harness 自进化</div>
+          <div class="work" id="work-harness">
+            <h4 class="work-title">Auto Harness｜固定模型的 Harness 自进化</h4>
             <p>
-              从最小 Shell Harness 出发构建 Work/Evolve 双 Agent 演化闭环，引入防过拟合<strong>泛化闸门</strong>、<code>repo_verify</code> 及验证失败结束拦截中间件。固定 GPT-5.4（50 题演化 / 450 题留出），经 <span class="metric">5 轮演化</span>将留出集得分由 <span class="metric">51.6% 提至 60.4%（+8.8 pp）</span>。
+              固定 GPT-5.4，从最小 Shell Harness 出发在 50 道题上以 Work/Evolve 双 Agent 演化工具与中间件；经 <span class="metric">5 轮演化</span>，450 道留出题得分由 <span class="metric">51.6% 提至 60.4%（+8.8 pp）</span>。在组件与运行期记忆写入处加入<strong>泛化闸门</strong>防过拟合，并落地 <code>repo_verify</code> 与验证失败时阻止 Agent 提前结束的中间件。
             </p>
           </div>
         </article>
 
         <article class="job">
           <div class="job-heading">
-            <div class="job-org">
-              <img class="org-logo" src="/assets/logos/wonderfunds.png" alt="上海文谛资产管理" width="20" height="20">
+            <h3 class="job-org">
+              <img class="org-logo" src="/assets/logos/wonderfunds.png" alt="" width="20" height="20">
               上海文谛资产管理
               <span class="org-div" aria-hidden="true">｜</span>
               <span class="org-sub">量化研究</span>
-            </div>
-            <div class="date">2021.06 – 2025.06</div>
+            </h3>
+            <p class="date"><time datetime="2021-06">2021.06</time> – <time datetime="2025-06">2025.06</time></p>
           </div>
-          <div class="job-role">大模型研究工程师</div>
+          <p class="job-role">大模型研究工程师</p>
 
           <div class="work">
-            <div class="work-title">量化研究 Agent 与 NLP 系统</div>
+            <h4 class="work-title">量化研究 Agent 与 NLP 系统</h4>
             <p>
               搭建串联假设生成、代码执行与自动回测的多 Agent 因子挖掘系统（以 IC、低冗余与风险收益约束迭代）；主导多版研报情感 Alpha 因子建模并上线实盘，同时落地 Milvus 混合检索 RAG 链路与表征 Probing 分析。
             </p>
@@ -238,174 +246,117 @@
       </div>
     </section>
 
-    <section id="edu" aria-labelledby="edu-title">
+    <section id="edu" aria-labelledby="education-heading">
       <div class="wrap">
-        <h2 id="edu-title">教育背景 <span class="section-kicker" lang="en">Education</span></h2>
+        <h2 id="education-heading">教育背景</h2>
 
         <article class="education-item">
           <div class="education-row">
             <div>
-              <div class="school"><img class="org-logo org-logo--plate" src="/assets/logos/bit.png" alt="北京理工大学" width="20" height="20">北京理工大学 · 计算机科学与技术</div>
-              <div class="degree">博士研究生｜导师：宋丹丹教授（青年长江学者）</div>
+              <h3 class="school"><img class="org-logo org-logo--plate" src="/assets/logos/bit.png" alt="" width="20" height="20">北京理工大学 · 计算机科学与技术</h3>
+              <p class="degree">博士研究生｜导师：宋丹丹教授</p>
             </div>
-            <div class="date">2021.09 – 预计 2027.06</div>
+            <p class="date"><time datetime="2021-09">2021.09</time> – 预计 <time datetime="2027-06">2027.06</time></p>
           </div>
-          <div class="honors"><strong>研究生特等奖学金</strong> · 校优秀学生</div>
+          <p class="honors"><strong>研究生特等奖学金</strong> · 校优秀学生</p>
         </article>
 
         <article class="education-item">
           <div class="education-row">
             <div>
-              <div class="school"><img class="org-logo org-logo--plate" src="/assets/logos/bit.png" alt="北京理工大学" width="20" height="20">北京理工大学 · 计算机科学与技术</div>
-              <div class="degree">工学学士</div>
+              <h3 class="school"><img class="org-logo org-logo--plate" src="/assets/logos/bit.png" alt="" width="20" height="20">北京理工大学 · 计算机科学与技术</h3>
+              <p class="degree">工学学士</p>
             </div>
-            <div class="date">2017.09 – 2021.06</div>
+            <p class="date"><time datetime="2017-09">2017.09</time> – <time datetime="2021-06">2021.06</time></p>
           </div>
-          <div class="honors"><strong>ACM-ICPC 亚洲区域赛银牌</strong> · 全国团队程序设计天梯赛银奖 · 国家励志奖学金</div>
+          <p class="honors"><strong>ACM-ICPC 亚洲区域赛银牌</strong> · 全国团队程序设计天梯赛银奖 · 国家励志奖学金</p>
         </article>
       </div>
     </section>
 
-    <section id="pub" aria-labelledby="pub-title">
+    <section id="pub" aria-labelledby="publications-heading">
       <div class="wrap">
-        <h2 id="pub-title">论文 <span class="section-kicker" lang="en">Publications</span></h2>
+        <h2 id="publications-heading">论文 <span class="section-meta">19 篇 · 5 篇一作 / 共一</span></h2>
         <p class="section-intro">
-          共 19 篇，其中第一 / 共同第一作者 5 篇。完整列表见
+          完整列表见
           <a href="https://scholar.google.com/citations?user=r6HvwsEAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>。
           * 表示共同第一作者。
         </p>
 
-        <div class="year-label">第一 / 共同第一作者</div>
+        <h3 class="year-label">第一 / 共同第一作者</h3>
 
-        <article class="publication" data-work="factor">
-          <div class="pub-title">How Much, Then Where: Credit-Conserving Action-to-Token Allocation for Multi-Turn Agent Reinforcement Learning</div>
-          <div class="pub-authors"><span class="me">Yuhang Tian*</span>, et al.</div>
-          <div class="pub-venue"><span class="venue">AAAI 2027</span>｜共同第一作者</div>
+        <article class="publication" id="pub-factor">
+          <h4 class="pub-title" lang="en">How Much, Then Where: Credit-Conserving Action-to-Token Allocation for Multi-Turn Agent Reinforcement Learning</h4>
+          <p class="pub-authors"><span class="me">Yuhang Tian*</span>, et al.</p>
+          <p class="pub-venue"><span class="venue">AAAI 2027</span>｜共同第一作者</p>
           <p class="pub-note">提出多轮 Agent RL 方法 FACTOR，以时序差分估计动作贡献，并在均值守恒下按环境反馈分配 token 权重；在 Qwen2.5-7B 上较 SERL 基线于 ALFWorld/WebShop/ScienceWorld 成功率分别提升 2.2/2.4/4.2 pp。</p>
         </article>
 
-        <article class="publication" data-work="selfg">
-          <div class="pub-title"><a href="https://aclanthology.org/2026.findings-acl.177/" target="_blank" rel="noopener noreferrer">Subgraph-Guided Executable Logical Form Generation for Knowledge Base Question Answering</a></div>
-          <div class="pub-authors"><span class="me">Yuhang Tian</span>, et al.</div>
-          <div class="pub-venue"><span class="venue">ACL 2026</span>｜第一作者 <a class="pub-inline-link" href="https://aclanthology.org/2026.findings-acl.177/" target="_blank" rel="noopener noreferrer">[论文]</a></div>
+        <article class="publication">
+          <h4 class="pub-title" lang="en"><a href="https://aclanthology.org/2026.findings-acl.177/" target="_blank" rel="noopener noreferrer">Subgraph-Guided Executable Logical Form Generation for Knowledge Base Question Answering</a></h4>
+          <p class="pub-authors"><span class="me">Yuhang Tian</span>, Dandan Song, Zhijing Wu, et al.</p>
+          <p class="pub-venue"><span class="venue">ACL 2026</span>｜第一作者 <a class="pub-inline-link" href="https://aclanthology.org/2026.findings-acl.177/" target="_blank" rel="noopener noreferrer">[论文]</a></p>
           <p class="pub-note">提出 SELF-KBQA：以结构感知子图检索和 token 预算证据压缩，为可执行逻辑形式生成提供紧凑上下文。</p>
         </article>
 
-        <article class="publication" data-work="compkbqa">
-          <div class="pub-title"><a href="https://aclanthology.org/2025.emnlp-main.16/" target="_blank" rel="noopener noreferrer">CompKBQA: Component-wise Task Decomposition for Knowledge Base Question Answering</a></div>
-          <div class="pub-authors"><span class="me">Yuhang Tian</span>, et al.</div>
-          <div class="pub-venue"><span class="venue">EMNLP 2025</span>｜第一作者 <a class="pub-inline-link" href="https://aclanthology.org/2025.emnlp-main.16/" target="_blank" rel="noopener noreferrer">[论文]</a></div>
-          <p class="pub-note">将逻辑形式生成分解为骨架、主题实体、关系与完整形式四个子任务，并用 R³ 动态检索知识库信息。</p>
+        <article class="publication">
+          <h4 class="pub-title" lang="en"><a href="https://aclanthology.org/2025.emnlp-main.16/" target="_blank" rel="noopener noreferrer">CompKBQA: Component-wise Task Decomposition for Knowledge Base Question Answering</a></h4>
+          <p class="pub-authors"><span class="me">Yuhang Tian</span>, Dandan Song, Zhijing Wu, et al.</p>
+          <p class="pub-venue"><span class="venue">EMNLP 2025</span>｜第一作者 <a class="pub-inline-link" href="https://aclanthology.org/2025.emnlp-main.16/" target="_blank" rel="noopener noreferrer">[论文]</a></p>
+          <p class="pub-note">将逻辑形式生成分解为骨架、实体、关系与完整形式四阶段任务，并用 R³ 动态检索知识库信息，WebQSP / CWQ F1 达 81.3 / 79.4。</p>
         </article>
 
-        <article class="publication" data-work="grvkbqa">
-          <div class="pub-title"><a href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">GRV-KBQA: A Three-Stage Framework for Knowledge Base Question Answering with Decoupled Logical Structure, Semantic Grounding and Structure-Aware Validation</a></div>
-          <div class="pub-authors"><span class="me">Yuhang Tian*</span>, Pan Yang*, et al.</div>
-          <div class="pub-venue"><span class="venue">EMNLP 2025</span>｜共同第一作者 <a class="pub-inline-link" href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">[论文]</a></div>
-          <p class="pub-note">解耦逻辑结构生成、语义落地与结构感知验证，以知识库约束过滤不可执行或结构不一致的候选。</p>
+        <article class="publication">
+          <h4 class="pub-title" lang="en"><a href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">GRV-KBQA: A Three-Stage Framework for Knowledge Base Question Answering with Decoupled Logical Structure, Semantic Grounding and Structure-Aware Validation</a></h4>
+          <p class="pub-authors"><span class="me">Yuhang Tian*</span>, Pan Yang*, et al.</p>
+          <p class="pub-venue"><span class="venue">EMNLP 2025</span>｜共同第一作者 <a class="pub-inline-link" href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">[论文]</a></p>
+          <p class="pub-note">解耦逻辑结构生成、语义落地与结构感知验证，在 WebQSP / CWQ 上按问题平均分别过滤 90.0% / 83.8% 的占位符候选。</p>
         </article>
 
-        <article class="publication" data-work="graphkbqa">
-          <div class="pub-title"><a href="https://aclanthology.org/2024.findings-emnlp.699/" target="_blank" rel="noopener noreferrer">Augmenting Reasoning Capabilities of LLMs with Graph Structures in Knowledge Base Question Answering</a></div>
-          <div class="pub-authors"><span class="me">Yuhang Tian</span>, et al.</div>
-          <div class="pub-venue"><span class="venue">EMNLP 2024</span>｜第一作者 <a class="pub-inline-link" href="https://aclanthology.org/2024.findings-emnlp.699/" target="_blank" rel="noopener noreferrer">[论文]</a></div>
-          <p class="pub-note">以无监督两阶段排序器和图上多跳束搜索检索推理路径，在 GrailQA zero-shot 上提升 8.1 EM。</p>
+        <article class="publication">
+          <h4 class="pub-title" lang="en"><a href="https://aclanthology.org/2024.findings-emnlp.699/" target="_blank" rel="noopener noreferrer">Augmenting Reasoning Capabilities of LLMs with Graph Structures in Knowledge Base Question Answering</a></h4>
+          <p class="pub-authors"><span class="me">Yuhang Tian</span>, et al.</p>
+          <p class="pub-venue"><span class="venue">EMNLP 2024</span>｜第一作者 <a class="pub-inline-link" href="https://aclanthology.org/2024.findings-emnlp.699/" target="_blank" rel="noopener noreferrer">[论文]</a></p>
+          <p class="pub-note">以无监督两阶段排序器和图上多跳束搜索检索推理路径，在 GrailQA 未见查询结构上提升 8.1 EM / 7.4 F1。</p>
         </article>
 
-        <div class="year-label">合作论文</div>
+        <h3 class="year-label">合作论文</h3>
         <div class="compact-publications">
-          <article class="publication">
-            <div class="pub-title">TRIAD: Knowledge Conflict Resolution in RAG</div>
-            <div class="pub-venue"><span class="venue">EMNLP 2026</span></div>
-          </article>
-          <article class="publication">
-            <div class="pub-title">PruneTIR: Inference-Time Tool Call Pruning for Tool-Integrated Reasoning</div>
-            <div class="pub-venue"><span class="venue">EMNLP 2026</span></div>
-          </article>
-          <article class="publication">
-            <div class="pub-title">EGR-FV: Debiased Fact Verification via Counterfactual Necessity</div>
-            <div class="pub-venue"><span class="venue">EMNLP 2026</span></div>
-          </article>
-          <article class="publication">
-            <div class="pub-title">CHRONOEXPERT: Temporal Mixture-of-Experts for Knowledge Editing</div>
-            <div class="pub-venue"><span class="venue">EMNLP 2026</span></div>
-          </article>
-          <article class="publication">
-            <div class="pub-title">ECO-Mem: Event-Centric Organization for Long-Term Memory</div>
-            <div class="pub-venue"><span class="venue">EMNLP 2026</span></div>
-          </article>
-          <article class="publication">
-            <div class="pub-title">A Fact-Checking Framework with Denoising Evidence Retrieval and LLM-Based Debate Verification</div>
-            <div class="pub-venue"><span class="venue">WWW 2026</span></div>
-          </article>
-          <article class="publication">
-            <div class="pub-title">Multi-Hop Knowledge Editing via Critic-Guided Multi-Agent Reasoning</div>
-            <div class="pub-venue"><span class="venue">ACL 2026</span></div>
-          </article>
-          <article class="publication">
-            <div class="pub-title">Static Models, Dynamic World: A Unified Perspective on Temporal Perception in Large Language Models</div>
-            <div class="pub-venue"><span class="venue">ACL 2026</span></div>
-          </article>
-          <article class="publication">
-            <div class="pub-title">ActiShade: Activating Overshadowed Knowledge to Guide Multi-Hop Reasoning in Large Language Models</div>
-            <div class="pub-venue"><span class="venue">AAAI 2026</span></div>
-          </article>
-          <article class="publication">
-            <div class="pub-title">Path-enhanced Pre-trained Language Model for Knowledge Graph Completion</div>
-            <div class="pub-venue"><span class="venue">EMNLP 2025</span></div>
-          </article>
-          <article class="publication">
-            <div class="pub-title">Detecting Hallucination in Large Language Models Through Deep Internal Representation Analysis</div>
-            <div class="pub-venue"><span class="venue">IJCAI 2025</span></div>
-          </article>
-          <article class="publication">
-            <div class="pub-title">A Framework of Knowledge Graph-Enhanced Large Language Model Based on Question Decomposition and Atomic Retrieval</div>
-            <div class="pub-venue"><span class="venue">EMNLP 2024</span></div>
-          </article>
-          <article class="publication">
-            <div class="pub-title">Span-Pair Interaction and Tagging for Dialogue-Level Aspect-Based Sentiment Quadruple Analysis</div>
-            <div class="pub-venue"><span class="venue">WWW 2024</span></div>
-          </article>
-          <article class="publication">
-            <div class="pub-title">A Framework of Knowledge Graph-Enhanced Large Language Model Based on Global Planning</div>
-            <div class="pub-venue"><span class="venue">IEEE TKDE</span></div>
-          </article>
+          <article class="publication"><h4 class="pub-title" lang="en">TRIAD: A Three-Axis Framework for Knowledge Conflict Resolution in RAG</h4><p class="pub-venue"><span class="venue">EMNLP 2026</span></p></article>
+          <article class="publication"><h4 class="pub-title" lang="en">PruneTIR: Inference-Time Tool Call Pruning for Effective yet Efficient Tool-Integrated Reasoning</h4><p class="pub-venue"><span class="venue">EMNLP 2026</span></p></article>
+          <article class="publication"><h4 class="pub-title" lang="en">EGR-FV: Evidence-Grounded Remixing for Debiased Fact Verification via Counterfactual Necessity-Guided Training</h4><p class="pub-venue"><span class="venue">EMNLP 2026</span></p></article>
+          <article class="publication"><h4 class="pub-title" lang="en">CHRONOEXPERT: A Temporal Mixture-of-Experts for Knowledge Editing in Large Language Models</h4><p class="pub-venue"><span class="venue">EMNLP 2026</span></p></article>
+          <article class="publication"><h4 class="pub-title" lang="en">ECO-Mem: An Event-Centric Organization Framework for Visibility-Controlled Long-Term Memory</h4><p class="pub-venue"><span class="venue">EMNLP 2026</span></p></article>
+          <article class="publication"><h4 class="pub-title" lang="en">A Fact-Checking Framework with Denoising Evidence Retrieval and LLM-Based Debate Verification</h4><p class="pub-venue"><span class="venue">WWW 2026</span></p></article>
+          <article class="publication"><h4 class="pub-title" lang="en">Multi-Hop Knowledge Editing via Critic-Guided Multi-Agent Reasoning</h4><p class="pub-venue"><span class="venue">ACL 2026</span></p></article>
+          <article class="publication"><h4 class="pub-title" lang="en">Static Models, Dynamic World: A Unified Perspective on Temporal Perception in Large Language Models</h4><p class="pub-venue"><span class="venue">ACL 2026</span></p></article>
+          <article class="publication"><h4 class="pub-title" lang="en">ActiShade: Activating Overshadowed Knowledge to Guide Multi-Hop Reasoning in Large Language Models</h4><p class="pub-venue"><span class="venue">AAAI 2026</span></p></article>
+          <article class="publication"><h4 class="pub-title" lang="en">Path-enhanced Pre-trained Language Model for Knowledge Graph Completion</h4><p class="pub-venue"><span class="venue">EMNLP 2025</span></p></article>
+          <article class="publication"><h4 class="pub-title" lang="en">Detecting Hallucination in Large Language Models Through Deep Internal Representation Analysis</h4><p class="pub-venue"><span class="venue">IJCAI 2025</span></p></article>
+          <article class="publication"><h4 class="pub-title" lang="en">A Framework of Knowledge Graph-Enhanced Large Language Model Based on Question Decomposition and Atomic Retrieval</h4><p class="pub-venue"><span class="venue">EMNLP 2024</span></p></article>
+          <article class="publication"><h4 class="pub-title" lang="en">Span-Pair Interaction and Tagging for Dialogue-Level Aspect-Based Sentiment Quadruple Analysis</h4><p class="pub-venue"><span class="venue">WWW 2024</span></p></article>
+          <article class="publication"><h4 class="pub-title" lang="en">A Framework of Knowledge Graph-Enhanced Large Language Model Based on Global Planning</h4><p class="pub-venue"><span class="venue">IEEE TKDE</span></p></article>
         </div>
       </div>
     </section>
 
-    <section id="misc" aria-labelledby="misc-title">
+    <section id="misc" aria-labelledby="service-heading">
       <div class="wrap">
-        <h2 id="misc-title">学术服务与其他 <span class="section-kicker" lang="en">Service &amp; More</span></h2>
+        <h2 id="service-heading">学术服务与其他</h2>
 
-        <div class="kv">
-          <div class="kv-key">领域主席</div>
-          <div class="kv-value"><strong>ACL Rolling Review Area Chair</strong>，同时为 ARR 团队成员</div>
-        </div>
-        <div class="kv">
-          <div class="kv-key">审稿人</div>
-          <div class="kv-value">ACL · EMNLP · NAACL · NeurIPS · WWW · AAAI · CIKM · CCKS · KBS · ESWA</div>
-        </div>
-        <div class="kv">
-          <div class="kv-key">社区</div>
-          <div class="kv-value">MLNLP 学生委员</div>
-        </div>
-        <div class="kv">
-          <div class="kv-key">博客</div>
-          <div class="kv-value"><a href="/blog/">GuguMelon's Blog</a>——2018 年至今的算法、工具与随笔。</div>
-        </div>
-        <div class="kv">
-          <div class="kv-key">合作</div>
-          <div class="kv-value">欢迎围绕<strong>后训练信用分配、Agent 自进化与可验证奖励</strong>交流合作。</div>
-        </div>
+        <div class="kv"><div class="kv-key">领域主席</div><div class="kv-value"><strong>ACL Rolling Review Area Chair</strong>，同时为 ARR 团队成员</div></div>
+        <div class="kv"><div class="kv-key">审稿人</div><div class="kv-value">ACL · EMNLP · NAACL · NeurIPS · WWW · AAAI · CIKM · CCKS · KBS · ESWA</div></div>
+        <div class="kv"><div class="kv-key">社区</div><div class="kv-value">MLNLP 学生委员</div></div>
+        <div class="kv"><div class="kv-key">博客</div><div class="kv-value"><a href="/blog/">GuguMelon's Blog</a>——2018 年至今的算法、工具与随笔。</div></div>
+        <div class="kv"><div class="kv-key">合作</div><div class="kv-value">欢迎围绕<strong>后训练信用分配、Agent 自进化与可验证奖励</strong>交流合作。</div></div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap footer-row">
-      <div>© 2026 田宇航 <span lang="en">Yuhang Tian</span></div>
-      <div>最后更新：2026 年 12 月</div>
+      <p>© 2026 田宇航 · <span lang="en">Yuhang Tian</span></p>
+      <p>最后更新：2026 年 12 月</p>
     </div>
   </footer>
 </body>
