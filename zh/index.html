@@ -116,13 +116,11 @@
 
         <div class="bio">
           <p class="lead">
-            我在北京理工大学计算机学院攻读博士学位（导师：<strong>宋丹丹教授</strong>），
-            同时在美团 <strong>LongCat 基座团队</strong>从事大模型后训练研究。
+            北京理工大学计算机学院博士研究生（导师：<strong>宋丹丹教授</strong>），目前在美团
+            <strong>LongCat 基座团队</strong>从事大模型后训练研究。
           </p>
           <p>
-            我关注一个问题：<strong>模型犯过的错，能否自动变成下一轮学习信号？</strong>
-            我的工作串联错误定位、程序化验证与细粒度信用分配，在工业系统中把它们落成可持续的训练闭环，
-            并在研究中检验其有效边界。当前兴趣包括大模型后训练、可验证强化学习、Agent 自进化与结构化推理。
+            研究聚焦大模型后训练、可验证强化学习与 Agent 自进化——探索如何将模型的失败与执行轨迹，自动转化为定向训练信号与可验证评测基准。
           </p>
         </div>
 
@@ -141,45 +139,25 @@
         <h2 id="research-title">研究主线 <span class="section-kicker" lang="en">Research</span></h2>
 
         <article class="theme">
-          <h3><span class="number">01</span>让失败自动进入下一轮训练</h3>
+          <h3><span class="number">01</span>从执行反馈构建自进化闭环</h3>
           <p>
-            线上执行日志往往停留在分析阶段，难以转化为可持续的训练与评测资产。我构建了
-            <a class="work-link" data-work="badcase">Bad Case 自动修复</a>闭环，覆盖筛选归因、自动 Grader、Token Mask 训练与回归评测，小 Batch 仅
-            <strong>8 条输入</strong>即达约 <span class="metric">99%</span> 修复率；构建面向 AI Coding 的
-            <a class="work-link" data-work="traj2task">Trajectory2Task</a> 合成链路，将真实回流轨迹转化为可验证的 Harbor Task；并在
-            <a class="work-link" data-work="harness">Auto Harness</a> 中将同一思路延伸至 Agent 外部系统，冻结基座模型、基于轨迹与执行反馈演化工具与中间件。
+            线上失败日志与 Agent 执行轨迹蕴含高价值监督，却常止步于离线分析。我构建端到端闭环，将其自动转化为定向模型更新（<a class="work-link" data-work="badcase">Bad Case 自动修复</a>）、可验证评测与 RL 任务（<a class="work-link" data-work="traj2task">Trajectory2Task</a>），或在冻结模型下直接演化外部工具与中间件（<a class="work-link" data-work="harness">Auto Harness</a>）。
           </p>
         </article>
 
         <article class="theme">
           <h3><span class="number">02</span>可验证奖励与细粒度信用分配</h3>
           <p>
-            程序化验证能回答「对不对」，却未必指出「错在哪里」。在
-            <a class="work-link" data-work="factor">FACTOR</a>（AAAI 2027）中，我们以时序差分估计每步动作贡献，并在均值守恒下按环境反馈重分配动作内 token 权重。在
-            <a class="work-link" data-work="toolagent">ToolAgent-RL</a> 中，我将多轮工具调用轨迹拆为
-            <span class="metric">6,498</span> 个状态—动作对并设计可验证奖励，将 Qwen2.5-1.5B 测试通过率从
-            <span class="metric">87.2% 提升至 98.7%</span>。在 Bad Case 闭环中，Token Mask 仅在违规位置保留梯度、不惩罚合法输出，JSON 同数据 20 步训练较整段奖惩提升
-            <span class="metric">+13.89 pp</span>。
+            程序化验证能回答「对不对」，却未必定位「错在哪里」。我的工作探索多层级信用分配：包括
+            <a class="work-link" data-work="factor">FACTOR</a>（AAAI 2027）的时序差分动作归因与均值守恒 token 分配、<a class="work-link" data-work="toolagent">ToolAgent-RL</a> 的决策级可验证奖励，以及后训练中的 Token Mask 精准定位。
           </p>
         </article>
 
         <article class="theme">
           <h3><span class="number">03</span>结构化推理与可执行验证</h3>
           <p>
-            与其让模型直接输出答案，我更关心生成<strong>可由执行器检验的结构</strong>，从执行结果中获得监督。
-            <a class="work-link" data-work="compkbqa">CompKBQA</a>以任务分解和知识检索逐步学习逻辑形式；
-            <a class="work-link" data-work="grvkbqa">GRV-KBQA</a>解耦结构生成、语义落地与验证，
-            结构感知验证可过滤 <span class="metric">90%</span> 的无效候选；
-            <a class="work-link" data-work="selfg">SELF-KBQA</a>则结合子图检索与 token 预算约束，
-            为生成阶段提供紧凑、结构对齐的证据。
-          </p>
-        </article>
-
-        <article class="theme">
-          <h3><span class="number">04</span>模型内部机理与诊断</h3>
-          <p>
-            我也从内部表征解释模型为何失效。
-            相关工作包括基于深层内部表征的幻觉检测，以及用 Probing 分析不同层级的表征与预测信号。
+            相比直接生成答案，我更关注生成可由执行器检验的中间结构。相关工作包括
+            <a class="work-link" data-work="compkbqa">CompKBQA</a>、<a class="work-link" data-work="grvkbqa">GRV-KBQA</a> 与 <a class="work-link" data-work="selfg">SELF-KBQA</a>，围绕任务分解、结构与语义解耦验证及子图证据压缩提升可执行查询生成能力。
           </p>
         </article>
       </div>
@@ -199,31 +177,21 @@
           <div class="work">
             <div class="work-title">回流 Bad Case 自动修复 <span class="role-badge">端到端负责</span></div>
             <p>
-              <strong>方法：</strong>负责筛选、归因、数据构造与训测全链路并支持多轮迭代。自动生成可执行 Grader 计算 GRPO 组内优势，通过
-              <strong>Token Mask</strong> 仅在违规位置保留梯度、不惩罚合法输出，并在 rollout 中自动发现新问题；针对组内「全错同分」致优势归零，对首个错误 Token 执行负优势补偿，系统对照数据占比、On/Off-policy 与 Batch Size 锁定最优配置。
-            </p>
-            <p>
-              <strong>结果：</strong>小 Batch 实验仅 <span class="metric">8 条输入</span>即达约 <span class="metric">99%</span> 修复率；JSON 专项同数据 20 步训练下，修复率由整段奖惩的 <span class="metric">85.78% 提至 99.67%（+13.89 pp）</span>；多 Case 联合训练在通用评测上无退化，已在 JSON/Markdown 遵循、重复输出与工具调用错误等场景验证有效。
+              端到端构建回流 Bad Case 自动修复闭环，结合自动可执行 Grader、<strong>Token Mask</strong>（仅在违规位置保留梯度）与首个错误 Token 负优势补偿。小 Batch 仅 <span class="metric">8 条输入</span>即达约 <span class="metric">99%</span> 修复率；JSON 同数据 20 步训练较整段奖惩由 <span class="metric">85.78% 提至 99.67%（+13.89 pp）</span>，多 Case 联合训练无通用能力退化。
             </p>
           </div>
 
           <div class="work">
-            <div class="work-title">AI Coding 场景 Trajectory2Task 自动化合成</div>
+            <div class="work-title">AI Coding 场景 Trajectory2Task</div>
             <p>
-              <strong>方法：</strong>面向线上 AI Coding 回流轨迹构建端到端 <strong>Trajectory2Task</strong> 自动合成链路，覆盖数据预处理、轨迹筛选、环境恢复、任务合成与沙盒验证。结合结构特征与 LLM 质量/安全门禁，同时覆盖跨轮 Bad Case 与高质量工程轨迹；基于初始/终态快照还原工作区、聚合多轮需求并自动生成黑盒验收脚本与参考解。前置 <strong>Baseline=0 &amp; Oracle=1</strong> 沙盒双门禁拦截低质题，结合多轮 Rollout <strong>Pass@k</strong> 量化区分度，并通过自动返修与落盘审计保障离线自洽、抗作弊。
-            </p>
-            <p>
-              <strong>结果：</strong>接入 <span class="metric">16 万+</span> 回流轨迹并搭建交互式分析看板；兼顾高质量工程轨迹后，有效任务召回率由 <span class="metric">26% 提至 53%（+27 pp）</span>；经离线预筛与同源隔离切分，规模化构建 <span class="metric">千余道</span> Harbor 任务，支撑代码 Agent 评测与 RL 训练。
+              面向 <span class="metric">16 万+</span> AI Coding 回流轨迹构建端到端 <strong>Harbor Task</strong> 合成链路，结合质量/安全门禁、快照环境还原、前置 <strong>Baseline=0 &amp; Oracle=1</strong> 沙盒双门禁与 <strong>Pass@k</strong> 区分度审计。兼顾高质量工程轨迹后有效召回率由 <span class="metric">26% 提至 53%（+27 pp）</span>，规模化沉淀 <span class="metric">千余道</span>离线可验证评测与 RL 任务。
             </p>
           </div>
 
           <div class="work">
             <div class="work-title">Auto Harness｜固定模型的 Harness 自进化</div>
             <p>
-              <strong>方法：</strong>从仅含 Shell 的最小 Harness 出发，构建 Work/Evolve 双 Agent 闭环，基于轨迹与执行反馈自动演化、复评并保留组件改动。在组件与运行期记忆写入处引入<strong>泛化闸门</strong>（强制带适用条件）防过拟合；实现 <code>repo_verify</code> 测试工具及验证失败时<strong>拦截结束动作</strong>的中间件，分离演化结构类与指导类组件并同任务复评整合。
-            </p>
-            <p>
-              <strong>结果：</strong>固定 GPT-5.4（50 题演化、450 题留出评估），经 <span class="metric">5 轮演化</span>，留出集得分由 <span class="metric">51.6% 提至 60.4%（+8.8 pp）</span>。
+              从最小 Shell Harness 出发构建 Work/Evolve 双 Agent 演化闭环，引入防过拟合<strong>泛化闸门</strong>、<code>repo_verify</code> 及验证失败结束拦截中间件。固定 GPT-5.4（50 题演化 / 450 题留出），经 <span class="metric">5 轮演化</span>将留出集得分由 <span class="metric">51.6% 提至 60.4%（+8.8 pp）</span>。
             </p>
           </div>
         </article>
@@ -238,12 +206,7 @@
           <div class="work">
             <div class="work-title">量化研究 Agent 与 NLP 系统</div>
             <p>
-              搭建多 Agent 研究系统，串联策略生成、代码执行与自动回测，
-              将沙盒回测结果转化为 Alpha 因子的自动筛选和迭代信号。
-            </p>
-            <p>
-              主导研报摘要与市场情绪因子建模，围绕长文本截断、类别不平衡、名称干扰与因子共线性迭代模型并上线实盘；
-              同时落地语义切分、稠密 / 稀疏混合检索、Milvus、LLM 重排与归因链路。
+              搭建串联假设生成、代码执行与自动回测的多 Agent 因子挖掘系统（以 IC、低冗余与风险收益约束迭代）；主导多版研报情感 Alpha 因子建模并上线实盘，同时落地 Milvus 混合检索 RAG 链路与表征 Probing 分析。
             </p>
           </div>
         </article>
@@ -403,16 +366,12 @@
           <div class="kv-value">MLNLP 学生委员</div>
         </div>
         <div class="kv">
-          <div class="kv-key">技术方向</div>
-          <div class="kv-value">GRPO / RLHF 后训练 · 多轮工具调用 Agent · 可验证奖励与信用分配 · Trajectory2Task / Harbor 任务合成 · 大规模评测与回归 · RAG 与混合检索 · Probing 表征分析</div>
-        </div>
-        <div class="kv">
           <div class="kv-key">博客</div>
-          <div class="kv-value"><a href="/blog/">GuguMelon's Blog</a>——2018 年至今的算法、工具、阅读笔记与随笔。</div>
+          <div class="kv-value"><a href="/blog/">GuguMelon's Blog</a>——2018 年至今的算法、工具与随笔。</div>
         </div>
         <div class="kv">
           <div class="kv-key">合作</div>
-          <div class="kv-value">欢迎围绕<strong>后训练信用分配、Agent 自进化与可验证奖励</strong>交流合作，也欢迎邮件联系。</div>
+          <div class="kv-value">欢迎围绕<strong>后训练信用分配、Agent 自进化与可验证奖励</strong>交流合作。</div>
         </div>
       </div>
     </section>

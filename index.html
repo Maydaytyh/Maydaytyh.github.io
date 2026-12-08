@@ -103,15 +103,13 @@
 
       <div class="bio">
         <p class="lead">
-          I am a Ph.D. student in Computer Science at <strong>Beijing Institute of Technology</strong>, advised by
-          <strong>Prof. Dandan Song</strong>. I also work on LLM post-training with Meituan's
+          I am a Ph.D. student in Computer Science at <strong>Beijing Institute of Technology</strong> (advised by
+          <strong>Prof. Dandan Song</strong>) and a research engineer on Meituan's
           <strong>LongCat foundation-model team</strong>.
         </p>
         <p>
-          My research asks how a model's failures can become its next training signal. I build systems that locate
-          the first consequential error, verify outcomes with executable feedback, and assign learning credit to the
-          decisions that caused the failure. This connects my work on production post-training loops, verifiable
-          reinforcement learning, structured reasoning, and self-improving agents.
+          My research focuses on LLM post-training, verifiable reinforcement learning, and self-improving agents—turning
+          model failures and execution traces into targeted training signals and verifiable benchmarks.
         </p>
       </div>
 
@@ -128,56 +126,41 @@
   <main id="main-content" tabindex="-1">
     <section id="research" aria-labelledby="research-heading">
       <div class="wrap">
-        <h2 id="research-heading">Research <span class="section-kicker">Four connected threads</span></h2>
+        <h2 id="research-heading">Research <span class="section-kicker">Three connected threads</span></h2>
 
         <article class="theme">
-          <h3><span class="number">01</span>Learning from failures</h3>
+          <h3><span class="number">01</span>Self-improving loops from execution traces</h3>
           <p>
-            Deployed models produce a stream of supervision that is both honest and underused: their own execution
-            traces. I built a <span class="work-link no-link" data-work="badcase">Bad Case Auto-Remediation</span>
-            loop that localizes recurring failures, synthesizes executable graders and repair data, applies token-level
-            advantage masking, and runs targeted and general regressions; a
-            <span class="work-link no-link" data-work="traj2task">Trajectory2Task</span> pipeline that turns
-            production AI Coding trajectories into verifiable Harbor tasks for evaluation and RL; and
-            <span class="work-link no-link" data-work="harness">Auto Harness</span>, which holds the base model fixed
-            while evolving tools and middleware from execution feedback.
+            Production failures and agent traces carry rich supervision that usually stops at offline analysis. I build
+            closed loops that turn them into targeted model updates
+            (<span class="work-link no-link" data-work="badcase">Bad Case Auto-Remediation</span>), verifiable
+            evaluation and RL tasks (<span class="work-link no-link" data-work="traj2task">Trajectory2Task</span>), or
+            evolved tools and middleware with a frozen base model
+            (<span class="work-link no-link" data-work="harness">Auto Harness</span>).
           </p>
         </article>
 
         <article class="theme">
           <h3><span class="number">02</span>Verifiable rewards and credit assignment</h3>
           <p>
-            Once correctness can be checked by a program, the hard question becomes which decision deserves the
-            credit. In <span class="work-link no-link" data-work="factor">FACTOR</span> (AAAI 2027), we estimate
-            per-action credit via temporal-difference residuals and allocate token weights from environment feedback
-            while conserving action-average weight. In
-            <span class="work-link no-link" data-work="toolagent">ToolAgent-RL</span>, I decomposed multi-turn
-            tool-use trajectories into <span class="metric">6,498</span> state-action decisions with verifiable
-            rewards, raising Qwen2.5-1.5B pass rate from <span class="metric">87.2% to 98.7%</span>. My post-training
-            work similarly uses token-level advantage masks to isolate attributable errors and preserve valid spans.
+            Programmatic verifiers check whether an outcome succeeded, but not which step or token caused it. My work
+            studies multi-level credit assignment across temporal-difference action credit and credit-conserving token
+            allocation (<span class="work-link no-link" data-work="factor">FACTOR</span>, AAAI 2027), decision-level
+            tool-use rewards (<span class="work-link no-link" data-work="toolagent">ToolAgent-RL</span>), and
+            token-level advantage masking in post-training.
           </p>
         </article>
 
         <article class="theme">
           <h3><span class="number">03</span>Executable structured reasoning</h3>
           <p>
-            Rather than asking a model to emit an answer directly, I study intermediate structures that an executor
-            can inspect. This line includes
-            <a class="work-link" data-work="compkbqa" href="https://aclanthology.org/2025.emnlp-main.16/">CompKBQA</a>
-            for component-wise reasoning and retrieval,
-            <a class="work-link" data-work="grvkbqa" href="https://aclanthology.org/2025.findings-emnlp.141/">GRV-KBQA</a>
-            for decoupled generation, grounding, and validation, and
+            Rather than emitting answers directly, I study intermediate structures an executor can inspect and validate,
+            including
+            <a class="work-link" data-work="compkbqa" href="https://aclanthology.org/2025.emnlp-main.16/">CompKBQA</a>,
+            <a class="work-link" data-work="grvkbqa" href="https://aclanthology.org/2025.findings-emnlp.141/">GRV-KBQA</a>,
+            and
             <a class="work-link" data-work="selfg" href="https://aclanthology.org/2026.findings-acl.177/">SELF-KBQA</a>
-            for structure-aware subgraph retrieval and token-budgeted evidence condensation.
-          </p>
-        </article>
-
-        <article class="theme">
-          <h3><span class="number">04</span>Model-internals diagnostics</h3>
-          <p>
-            I also use internal representations to test whether a behavioral result reflects the mechanism we think
-            it does. My work studies hallucination signals in deep representations and uses probing to connect
-            layer-wise features with downstream predictions.
+            for task decomposition, decoupled grounding/validation, and token-budgeted subgraph retrieval.
           </p>
         </article>
       </div>
@@ -197,49 +180,31 @@
           <div class="work">
             <h4 class="work-title">Bad Case Auto-Remediation <span class="role-badge">End-to-end lead</span></h4>
             <p>
-              Built a multi-round closed loop spanning failure filtering, attribution, data construction, training, and
-              regression evaluation. Automatically generates executable graders to compute GRPO group advantages, applies
-              a <strong>Token Mask</strong> that retains gradients only at violating positions without penalizing valid
-              spans, and mines emerging errors from rollouts. Added first-error negative advantage compensation for
-              all-wrong zero-advantage groups and ablated data ratio, on/off-policy updates, and batch size—reaching
-              roughly <span class="metric">99%</span> target repair rate from just <span class="metric">8 inputs</span>.
-            </p>
-            <p>
-              In 20-step JSON compliance training on identical data, Token Mask raised repair rate from
-              <span class="metric">85.78% to 99.67% (+13.89 pp)</span> over sequence-level rewards. Multi-case joint
-              training achieved zero degradation on general benchmarks and proved effective across JSON/Markdown
-              following, repetition, and tool-call errors.
+              Built an end-to-end remediation loop with auto-generated executable graders, GRPO with
+              <strong>Token Mask</strong> (preserving valid spans), and first-error negative advantage compensation.
+              Reached <span class="metric">~99%</span> repair rate from <span class="metric">8 inputs</span>; in 20-step
+              JSON compliance training, raised repair rate from <span class="metric">85.78% to 99.67% (+13.89 pp)</span>
+              over sequence-level rewards with zero general-benchmark degradation.
             </p>
           </div>
 
           <div class="work">
             <h4 class="work-title">Trajectory2Task for AI Coding</h4>
             <p>
-              Built an end-to-end automated pipeline turning production AI Coding trajectories into reproducible,
-              objectively verifiable <strong>Harbor Tasks</strong> for evaluation benchmarks and RL training. Combined
-              structural signals with LLM quality and safety gates to cover both cross-turn bad cases and high-quality
-              engineering trajectories, restoring workspaces from initial/final snapshots, consolidating multi-turn
-              requirements, and synthesizing black-box verifiers and oracle solutions.
-            </p>
-            <p>
-              Introduced pre-rollout <strong>Baseline=0 &amp; Oracle=1</strong> sandbox dual gates, multi-rollout
-              <strong>Pass@k</strong> discrimination scoring, an automated repair loop, and disk legality audits.
-              Ingested <span class="metric">160K+</span> trajectories with an interactive analysis dashboard, raising
-              effective task recall from <span class="metric">26% to 53% (+27 pp)</span> and scaling to
-              <span class="metric">1,000+</span> verifiable Harbor tasks via offline pre-filtering and source-isolated
-              splits.
+              Built an automated pipeline turning <span class="metric">160K+</span> production AI Coding trajectories
+              into verifiable <strong>Harbor Tasks</strong> via quality/safety gates, snapshot restoration, pre-rollout
+              <strong>Baseline=0 &amp; Oracle=1</strong> dual gates, and <strong>Pass@k</strong> auditing. Raised
+              effective task recall from <span class="metric">26% to 53% (+27 pp)</span> and produced
+              <span class="metric">1,000+</span> offline-verifiable tasks for coding-agent evaluation and RL.
             </p>
           </div>
 
           <div class="work">
             <h4 class="work-title">Auto Harness</h4>
             <p>
-              Starting from a minimal Shell-only harness, built a Work/Evolve dual-agent loop that evolves,
-              re-evaluates, and retains component changes from execution traces and feedback. Added a
-              <strong>generalization gate</strong> requiring applicability conditions on component and runtime memory
-              writes to prevent task memorization, implemented <code>repo_verify</code> and middleware that intercepts
-              finish actions on verification failure, and evolved structural vs. guidance components separately with
-              same-task re-evaluation. With GPT-5.4 fixed (50 tasks for evolution, 450 held-out),
+              Built a Work/Evolve dual-agent loop from a minimal Shell harness, adding a
+              <strong>generalization gate</strong> on component/memory writes, <code>repo_verify</code>, and
+              verification-failure termination interception. With GPT-5.4 fixed (50 evolution / 450 held-out tasks),
               <span class="metric">5 evolution rounds</span> raised the held-out score from
               <span class="metric">51.6% to 60.4% (+8.8 pp)</span>.
             </p>
@@ -254,21 +219,11 @@
           <p class="job-role">LLM Research Engineer · Quantitative research</p>
 
           <div class="work">
-            <h4 class="work-title">Research agents with executable feedback</h4>
+            <h4 class="work-title">Research Agents &amp; NLP Systems</h4>
             <p>
-              Built a multi-agent workflow spanning strategy generation, sandboxed code execution, and automatic
-              backtesting. Backtest outcomes served as verifiable feedback for selecting and iterating proposed
-              alpha factors—my first production setting where execution could replace manual labels.
-            </p>
-          </div>
-
-          <div class="work">
-            <h4 class="work-title">NLP factors and retrieval systems</h4>
-            <p>
-              Led research-report summarization and market-sentiment factor modeling, addressing long-context
-              truncation, class imbalance, entity-name leakage, and factor collinearity before production deployment.
-              I also built RAG systems with semantic chunking, hybrid dense/sparse retrieval, Milvus, LLM reranking,
-              and evidence attribution.
+              Built a multi-agent factor-mining system linking hypothesis generation, sandboxed execution, and backtest
+              feedback under IC, redundancy, and risk-return constraints; shipped production NLP sentiment alpha factors
+              from financial reports alongside a hybrid-retrieval Milvus RAG pipeline and representation probing.
             </p>
           </div>
         </article>
@@ -375,9 +330,8 @@
         <div class="kv"><div class="kv-key">Area Chair</div><div class="kv-value"><strong>ACL Rolling Review</strong> · ARR team member</div></div>
         <div class="kv"><div class="kv-key">Reviewer</div><div class="kv-value">ACL · EMNLP · NAACL · NeurIPS · WWW · AAAI · CIKM · CCKS · KBS · ESWA</div></div>
         <div class="kv"><div class="kv-key">Community</div><div class="kv-value">Student Committee Member, MLNLP</div></div>
-        <div class="kv"><div class="kv-key">Methods</div><div class="kv-value">GRPO and RLHF post-training · Multi-turn tool-use agents · Verifiable reward design · Harbor task synthesis · Large-scale evaluation and regression · Hybrid retrieval · Probing analysis</div></div>
-        <div class="kv"><div class="kv-key">Blog</div><div class="kv-value"><a href="/blog/">GuguMelon's Blog</a> collects technical notes and essays since 2018; it is mostly in Chinese.</div></div>
-        <div class="kv"><div class="kv-key">Collaborate</div><div class="kv-value">I welcome conversations and collaborations on <strong>credit assignment in post-training</strong>, <strong>self-improving agents</strong>, and <strong>verifiable rewards</strong>.</div></div>
+        <div class="kv"><div class="kv-key">Blog</div><div class="kv-value"><a href="/blog/">GuguMelon's Blog</a> — technical notes and essays since 2018 (mostly in Chinese).</div></div>
+        <div class="kv"><div class="kv-key">Collaborate</div><div class="kv-value">Open to discussions and collaborations on <strong>post-training credit assignment</strong>, <strong>self-improving agents</strong>, and <strong>verifiable rewards</strong>.</div></div>
       </div>
     </section>
   </main>
