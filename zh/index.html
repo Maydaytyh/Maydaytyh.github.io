@@ -91,7 +91,7 @@
       <a class="nav-sec" href="#edu">教育</a>
       <a class="nav-sec" href="#pub">论文</a>
       <a class="nav-sec" href="#misc">其他</a>
-      <a class="navblog" href="/blog/">Blog ↗</a>
+      <a class="navblog" href="/blog/">Blog</a>
       <div class="nav-controls">
         <details class="mobile-toc">
           <summary>目录</summary>
@@ -179,8 +179,7 @@
           <span class="number" aria-hidden="true">03</span>
           <h3>结构化推理与可执行验证</h3>
           <p>
-            相比直接生成答案，我更关注生成可由执行器检验的中间结构。相关工作包括
-            <a class="work-link" href="https://aclanthology.org/2025.emnlp-main.16/" target="_blank" rel="noopener noreferrer">CompKBQA</a>、<a class="work-link" href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">GRV-KBQA</a> 与 <a class="work-link" href="https://aclanthology.org/2026.findings-acl.177/" target="_blank" rel="noopener noreferrer">SELF-KBQA</a>，围绕任务分解、结构与语义解耦验证及子图证据压缩提升可执行查询生成能力。
+            相比直接生成答案，我更关注生成可由执行器检验的中间结构：<a class="work-link" href="https://aclanthology.org/2025.emnlp-main.16/" target="_blank" rel="noopener noreferrer">CompKBQA</a>、<a class="work-link" href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">GRV-KBQA</a> 与 <a class="work-link" href="https://aclanthology.org/2026.findings-acl.177/" target="_blank" rel="noopener noreferrer">SELF-KBQA</a> 分别从任务分解、解耦验证与子图证据压缩提升可执行查询生成。
           </p>
         </article>
       </div>
@@ -212,7 +211,7 @@
           <div class="work" id="work-traj2task">
             <h4 class="work-title">AI Coding 场景 Trajectory2Task</h4>
             <p>
-              面向 <span class="metric">16 万+</span> AI Coding 回流轨迹构建 <strong>Harbor Task</strong> 自动合成链路，结合质量/安全门禁、快照环境还原、前置 <strong>Baseline=0 &amp; Oracle=1</strong> 沙盒双门禁与 <strong>Pass@k</strong> 区分度审计。从跨轮 Bad Case 扩展至兼顾高质量工程轨迹后，有效任务召回率由 <span class="metric">26% 提至 53%（+27 pp）</span>，构建 <span class="metric">千余道</span>离线可验证评测与 RL 任务。
+              面向 <span class="metric">16 万+</span> AI Coding 回流轨迹构建 <strong>Harbor Task</strong> 自动合成链路，结合质量安全门禁、快照还原、前置 <strong>Baseline=0 &amp; Oracle=1</strong> 沙盒双门禁与 <strong>Pass@k</strong> 审计。兼顾高质量工程轨迹后有效召回率由 <span class="metric">26% 提至 53%（+27 pp）</span>，构建 <span class="metric">千余道</span>离线可验证评测与 RL 任务。
             </p>
           </div>
 
@@ -239,7 +238,7 @@
           <div class="work">
             <h4 class="work-title">量化研究 Agent 与 NLP 系统</h4>
             <p>
-              搭建串联假设生成、代码执行与自动回测的多 Agent 因子挖掘系统（以 IC、低冗余与风险收益约束迭代）；主导多版研报情感 Alpha 因子建模并上线实盘，同时落地 Milvus 混合检索 RAG 链路与表征 Probing 分析。
+              搭建串联假设生成、代码执行与回测的多 Agent 因子挖掘系统（以 IC、低冗余与风险收益约束迭代）；主导多版研报情感 Alpha 因子上线实盘，并落地 Milvus 混合检索 RAG 与表征 Probing。
             </p>
           </div>
         </article>
@@ -289,7 +288,7 @@
           <h4 class="pub-title" lang="en">How Much, Then Where: Credit-Conserving Action-to-Token Allocation for Multi-Turn Agent Reinforcement Learning</h4>
           <p class="pub-authors"><span class="me">Yuhang Tian*</span>, et al.</p>
           <p class="pub-venue"><span class="venue">AAAI 2027</span>｜共同第一作者</p>
-          <p class="pub-note">提出多轮 Agent RL 方法 FACTOR，以时序差分估计动作贡献，并在均值守恒下按环境反馈分配 token 权重；在 Qwen2.5-7B 上较 SERL 基线于 ALFWorld/WebShop/ScienceWorld 成功率分别提升 2.2/2.4/4.2 pp。</p>
+          <p class="pub-note">提出多轮 Agent RL 方法 FACTOR，以时序差分估计动作贡献并在均值守恒下按环境反馈分配 token 权重；Qwen2.5-7B 上较 SERL 于 ALFWorld / WebShop / ScienceWorld 分别提升 2.2 / 2.4 / 4.2 pp。</p>
         </article>
 
         <article class="publication">
@@ -310,7 +309,7 @@
           <h4 class="pub-title" lang="en"><a href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">GRV-KBQA: A Three-Stage Framework for Knowledge Base Question Answering with Decoupled Logical Structure, Semantic Grounding and Structure-Aware Validation</a></h4>
           <p class="pub-authors"><span class="me">Yuhang Tian*</span>, Pan Yang*, et al.</p>
           <p class="pub-venue"><span class="venue">EMNLP 2025</span>｜共同第一作者 <a class="pub-inline-link" href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">[论文]</a></p>
-          <p class="pub-note">解耦逻辑结构生成、语义落地与结构感知验证，在 WebQSP / CWQ 上按问题平均分别过滤 90.0% / 83.8% 的占位符候选。</p>
+          <p class="pub-note">解耦结构生成、语义落地与结构验证，在 WebQSP / CWQ 上按问题平均过滤 90.0% / 83.8% 占位符候选。</p>
         </article>
 
         <article class="publication">

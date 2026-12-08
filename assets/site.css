@@ -20,7 +20,7 @@
   --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-    "Liberation Mono", monospace;
+    "Liberation Mono", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
 }
 
 :root[data-theme="dark"] {
@@ -86,6 +86,19 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color 150ms ease, color 150ms ease;
+}
+
+p,
+.kv-value,
+.honors,
+.degree {
+  text-wrap: pretty;
+}
+
+h2,
+h3,
+.pub-title {
+  text-wrap: balance;
 }
 
 html[lang^="zh"] body {
@@ -548,7 +561,6 @@ h2 {
 .work-link {
   color: var(--accent);
   font-weight: 600;
-  white-space: nowrap;
 }
 
 /* Experience */
@@ -612,10 +624,10 @@ h2 {
   padding: 2px 0 2px 16px;
   border-left: 2px solid var(--line);
   scroll-margin-top: 72px;
-  transition: border-color 160ms ease;
+  transition: border-color 160ms ease, background-color 160ms ease;
 }
 
-.work:hover {
+.work:target {
   border-left-color: var(--accent);
 }
 
@@ -720,6 +732,13 @@ code {
   padding: 14px 0;
   border-bottom: 1px solid var(--line-soft);
   scroll-margin-top: 72px;
+  transition: background-color 160ms ease;
+}
+
+.publication:target {
+  padding-left: 12px;
+  margin-left: -12px;
+  border-left: 2px solid var(--accent);
 }
 
 .publication:last-child {

@@ -121,11 +121,11 @@
 
         <div class="bio">
           <p class="lead">
-            Ph.D. student in Computer Science (advised by <strong>Prof. Dandan Song</strong>) and LLM post-training research engineer.
+            Ph.D. student in Computer Science (advised by <strong>Prof. Dandan Song</strong>), researching LLM post-training.
           </p>
           <p>
-            My research focuses on LLM post-training, verifiable reinforcement learning, and self-evolving agents—turning
-            model failures and execution traces into targeted training signals and verifiable benchmarks.
+            My research spans LLM post-training, verifiable RL, and self-evolving agents—turning execution traces and
+            failures into targeted training signals and verifiable benchmarks.
           </p>
         </div>
 
@@ -178,13 +178,10 @@
           <span class="number" aria-hidden="true">03</span>
           <h3>Executable structured reasoning</h3>
           <p>
-            Rather than emitting answers directly, I study intermediate structures an executor can inspect and validate,
-            including
-            <a class="work-link" href="https://aclanthology.org/2025.emnlp-main.16/" target="_blank" rel="noopener noreferrer">CompKBQA</a>,
+            Rather than emitting answers directly, I study executable intermediate structures—<a class="work-link" href="https://aclanthology.org/2025.emnlp-main.16/" target="_blank" rel="noopener noreferrer">CompKBQA</a>,
             <a class="work-link" href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">GRV-KBQA</a>,
             and
-            <a class="work-link" href="https://aclanthology.org/2026.findings-acl.177/" target="_blank" rel="noopener noreferrer">SELF-KBQA</a>
-            for task decomposition, decoupled grounding and validation, and token-budgeted subgraph retrieval.
+            <a class="work-link" href="https://aclanthology.org/2026.findings-acl.177/" target="_blank" rel="noopener noreferrer">SELF-KBQA</a>—covering task decomposition, decoupled grounding and validation, and budgeted subgraph retrieval.
           </p>
         </article>
       </div>
@@ -209,12 +206,12 @@
           <div class="work" id="work-badcase">
             <h4 class="work-title">Bad Case Auto-Remediation <span class="role-badge">End-to-end lead</span></h4>
             <p>
-              Built a multi-round remediation loop using auto-generated executable graders for GRPO group advantage,
-              <strong>Token Mask</strong> (retaining gradients only on violating tokens without penalizing valid spans),
-              and first-error negative advantage compensation. Reached <span class="metric">~99%</span> repair rate from
-              <span class="metric">8 inputs</span>; in 20-step JSON compliance training, improved repair rate from
-              <span class="metric">85.78% to 99.67% (+13.89 pp)</span> over sequence-level rewards, with zero
-              general-benchmark degradation in multi-case joint training.
+              Built a multi-round remediation loop with auto-generated graders for GRPO,
+              <strong>Token Mask</strong> (updating only violating tokens while preserving valid spans), and
+              first-error negative advantage compensation. Reached <span class="metric">~99%</span> repair rate from
+              <span class="metric">8 inputs</span>; on 20-step JSON compliance, rose from
+              <span class="metric">85.78% to 99.67% (+13.89 pp)</span> over sequence rewards, with zero general
+              regression in multi-case joint training.
             </p>
           </div>
 
@@ -233,11 +230,11 @@
           <div class="work" id="work-harness">
             <h4 class="work-title">Auto Harness</h4>
             <p>
-              With GPT-5.4 fixed, built a Work/Evolve dual-agent loop from a minimal Shell harness that evolves tools
-              and middleware over 50 tasks; after <span class="metric">5 evolution rounds</span>, score on 450 held-out
-              tasks rose from <span class="metric">51.6% to 60.4% (+8.8 pp)</span>. Added a
-              <strong>generalization gate</strong> on component and runtime memory writes, <code>repo_verify</code>, and
-              middleware that blocks premature termination when verification fails.
+              With GPT-5.4 fixed, built a Work/Evolve loop from a minimal Shell harness over 50 tasks;
+              <span class="metric">5 evolution rounds</span> raised 450-task held-out score from
+              <span class="metric">51.6% to 60.4% (+8.8 pp)</span>. Added a <strong>generalization gate</strong> on
+              component and memory writes, <code>repo_verify</code>, and middleware blocking premature finish on failed
+              checks.
             </p>
           </div>
         </article>
