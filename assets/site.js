@@ -12,7 +12,7 @@
   const applyTheme = (theme, persist) => {
     root.dataset.theme = theme;
     if (themeMeta) {
-      themeMeta.setAttribute("content", theme === "dark" ? "#121316" : "#fcfcfa");
+      themeMeta.setAttribute("content", theme === "dark" ? "#131312" : "#fcfbf8");
     }
     if (themeToggle) {
       themeToggle.hidden = false;
@@ -80,6 +80,27 @@
       link.addEventListener("click", () => {
         mobileToc.open = false;
       });
+    });
+  }
+
+  // One-click email copy
+  const copyBtn = document.getElementById("copy-email");
+  if (copyBtn && navigator.clipboard) {
+    copyBtn.hidden = false;
+    const labelSpan = copyBtn.querySelector(".copy-label");
+    let timer = null;
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.dataset.copy || "maydaytyh@gmail.com";
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.classList.add("is-copied");
+        if (labelSpan) labelSpan.textContent = isChinese ? "已复制" : "Copied";
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          copyBtn.classList.remove("is-copied");
+          if (labelSpan) labelSpan.textContent = "";
+        }, 1800);
+      } catch (_) {}
     });
   }
 })();
