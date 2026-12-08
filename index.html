@@ -112,12 +112,14 @@
         <article class="theme">
           <h3><span class="number">01</span>Learning from failures</h3>
           <p>
-            Deployed models produce a stream of supervision that is both honest and underused: their own failure
+            Deployed models produce a stream of supervision that is both honest and underused: their own execution
             traces. I built a <span class="work-link no-link" data-work="badcase">Bad Case Auto-Remediation</span>
-            loop that discovers recurring failures, identifies the first error, synthesizes graders and repair data,
-            launches training, and runs targeted and general regressions. A related project,
-            <span class="work-link no-link" data-work="harness">Zero Auto Harness</span>, holds the base model fixed
-            and instead lets its tools and middleware improve from execution feedback.
+            loop that localizes recurring failures, synthesizes executable graders and repair data, applies token-level
+            advantage masking, and runs targeted and general regressions; a
+            <span class="work-link no-link" data-work="traj2task">Trajectory2Task</span> pipeline that turns
+            production AI Coding trajectories into verifiable Harbor tasks for evaluation and RL; and
+            <span class="work-link no-link" data-work="harness">Auto Harness</span>, which holds the base model fixed
+            while evolving tools and middleware from execution feedback.
           </p>
         </article>
 
@@ -125,11 +127,13 @@
           <h3><span class="number">02</span>Verifiable rewards and credit assignment</h3>
           <p>
             Once correctness can be checked by a program, the hard question becomes which decision deserves the
-            credit. In <span class="work-link no-link" data-work="toolagent">ToolAgent-RL</span>, I decomposed
-            multi-turn tool-use trajectories into <span class="metric">6,498</span> state-action decisions and built
-            executable rewards for protocol validity, tool routing, and argument accuracy. My post-training work uses
-            token-level advantage masks to focus sequence-level feedback on attributable errors and preserve correct
-            spans during optimization.
+            credit. In <span class="work-link no-link" data-work="factor">FACTOR</span> (AAAI 2027), we estimate
+            per-action credit via temporal-difference residuals and allocate token weights from environment feedback
+            while conserving action-average weight. In
+            <span class="work-link no-link" data-work="toolagent">ToolAgent-RL</span>, I decomposed multi-turn
+            tool-use trajectories into <span class="metric">6,498</span> state-action decisions with verifiable
+            rewards, raising Qwen2.5-1.5B pass rate from <span class="metric">87.2% to 98.7%</span>. My post-training
+            work similarly uses token-level advantage masks to isolate attributable errors and preserve valid spans.
           </p>
         </article>
 
@@ -172,28 +176,51 @@
           <div class="work">
             <h4 class="work-title">Bad Case Auto-Remediation <span class="role-badge">End-to-end lead</span></h4>
             <p>
-              Designed and shipped a closed loop from production failure discovery and first-error localization to
-              repair-agent data generation, automatic graders, token-level advantage masks, training, and regression
-              evaluation. A single failure type can be repaired from as few as <span class="metric">8 automatically
-              mined examples</span>.
+              Built a multi-round closed loop spanning failure filtering, attribution, data construction, training, and
+              regression evaluation. Automatically generates executable graders to compute GRPO group advantages, applies
+              a <strong>Token Mask</strong> that retains gradients only at violating positions without penalizing valid
+              spans, and mines emerging errors from rollouts. Added first-error negative advantage compensation for
+              all-wrong zero-advantage groups and ablated data ratio, on/off-policy updates, and batch size—reaching
+              roughly <span class="metric">99%</span> target repair rate from just <span class="metric">8 inputs</span>.
             </p>
             <p>
-              Pure-JSON compliance improved from <span class="metric">77.53% to 99.78%</span>; explicit and implicit
-              Markdown-fence cases improved from <span class="metric">34.29% to 77.96%</span> and
-              <span class="metric">55.56% to 88.89%</span>. The target failure share fell from
-              <span class="metric">39.5% to 2.0%</span>; masking added roughly <span class="metric">7 percentage
-              points</span> on the targeted metric while the nine-task general macro average held steady
-              (<span class="metric">61.19% to 61.33%</span>).
+              In 20-step JSON compliance training on identical data, Token Mask raised repair rate from
+              <span class="metric">85.78% to 99.67% (+13.89 pp)</span> over sequence-level rewards. Multi-case joint
+              training achieved zero degradation on general benchmarks and proved effective across JSON/Markdown
+              following, repetition, and tool-call errors.
             </p>
           </div>
 
           <div class="work">
-            <h4 class="work-title">Zero Auto Harness</h4>
+            <h4 class="work-title">Trajectory2Task for AI Coding</h4>
             <p>
-              Helped build a two-agent work/evolve loop that improves tool implementations and middleware from
-              execution traces while keeping the base model fixed. Added cross-task generalization constraints and
-              held-out re-evaluation to reduce benchmark memorization. With GPT-5.4 fixed, five evolution rounds
-              raised SWE-bench Verified 500-task Pass@1 from <span class="metric">51.8% to 61.0%</span>.
+              Built an end-to-end automated pipeline turning production AI Coding trajectories into reproducible,
+              objectively verifiable <strong>Harbor Tasks</strong> for evaluation benchmarks and RL training. Combined
+              structural signals with LLM quality and safety gates to cover both cross-turn bad cases and high-quality
+              engineering trajectories, restoring workspaces from initial/final snapshots, consolidating multi-turn
+              requirements, and synthesizing black-box verifiers and oracle solutions.
+            </p>
+            <p>
+              Introduced pre-rollout <strong>Baseline=0 &amp; Oracle=1</strong> sandbox dual gates, multi-rollout
+              <strong>Pass@k</strong> discrimination scoring, an automated repair loop, and disk legality audits.
+              Ingested <span class="metric">160K+</span> trajectories with an interactive analysis dashboard, raising
+              effective task recall from <span class="metric">26% to 53% (+27 pp)</span> and scaling to
+              <span class="metric">1,000+</span> verifiable Harbor tasks via offline pre-filtering and source-isolated
+              splits.
+            </p>
+          </div>
+
+          <div class="work">
+            <h4 class="work-title">Auto Harness</h4>
+            <p>
+              Starting from a minimal Shell-only harness, built a Work/Evolve dual-agent loop that evolves,
+              re-evaluates, and retains component changes from execution traces and feedback. Added a
+              <strong>generalization gate</strong> requiring applicability conditions on component and runtime memory
+              writes to prevent task memorization, implemented <code>repo_verify</code> and middleware that intercepts
+              finish actions on verification failure, and evolved structural vs. guidance components separately with
+              same-task re-evaluation. With GPT-5.4 fixed (50 tasks for evolution, 450 held-out),
+              <span class="metric">5 evolution rounds</span> raised the held-out score from
+              <span class="metric">51.6% to 60.4% (+8.8 pp)</span>.
             </p>
           </div>
         </article>
@@ -259,11 +286,18 @@
       <div class="wrap">
         <h2 id="publications-heading">Publications <span class="section-kicker">Selected and complete list</span></h2>
         <p class="section-intro">
-          13 papers, including 4 first- or co-first-authored papers. See also
+          19 papers, including 5 first- or co-first-authored papers. See also
           <a href="https://scholar.google.com/citations?user=r6HvwsEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>.
         </p>
 
         <h3 class="year-label">First and co-first authored</h3>
+
+        <article class="publication" data-work="factor">
+          <h4 class="pub-title">How Much, Then Where: Credit-Conserving Action-to-Token Allocation for Multi-Turn Agent Reinforcement Learning</h4>
+          <p class="pub-authors"><span class="me">Yuhang Tian</span>, et al.</p>
+          <p class="pub-venue"><span class="venue">AAAI 2027</span> · Co-first author</p>
+          <p class="pub-note">Introduces FACTOR, estimating per-action credit via temporal-difference residuals and allocating token weights from environment feedback while preserving action-average weight; improves Qwen2.5-7B over SERL by 2.2, 2.4, and 4.2 pp on ALFWorld, WebShop, and ScienceWorld.</p>
+        </article>
 
         <article class="publication" data-work="selfg">
           <h4 class="pub-title">Subgraph-Guided Executable Logical Form Generation for Knowledge Base Question Answering</h4>
@@ -295,6 +329,11 @@
 
         <h3 class="year-label">Co-authored</h3>
         <div class="compact-publications">
+          <article class="publication"><h4 class="pub-title">TRIAD: Knowledge Conflict Resolution in RAG</h4><p class="pub-venue"><span class="venue">EMNLP 2026</span></p></article>
+          <article class="publication"><h4 class="pub-title">PruneTIR: Inference-Time Tool Call Pruning for Tool-Integrated Reasoning</h4><p class="pub-venue"><span class="venue">EMNLP 2026</span></p></article>
+          <article class="publication"><h4 class="pub-title">EGR-FV: Debiased Fact Verification via Counterfactual Necessity</h4><p class="pub-venue"><span class="venue">EMNLP 2026</span></p></article>
+          <article class="publication"><h4 class="pub-title">CHRONOEXPERT: Temporal Mixture-of-Experts for Knowledge Editing</h4><p class="pub-venue"><span class="venue">EMNLP 2026</span></p></article>
+          <article class="publication"><h4 class="pub-title">ECO-Mem: Event-Centric Organization for Long-Term Memory</h4><p class="pub-venue"><span class="venue">EMNLP 2026</span></p></article>
           <article class="publication"><h4 class="pub-title">A Fact-Checking Framework with Denoising Evidence Retrieval and LLM-Based Debate Verification</h4><p class="pub-venue"><span class="venue">WWW 2026</span></p></article>
           <article class="publication"><h4 class="pub-title">Multi-Hop Knowledge Editing via Critic-Guided Multi-Agent Reasoning</h4><p class="pub-venue"><span class="venue">ACL 2026</span></p></article>
           <article class="publication"><h4 class="pub-title">Static Models, Dynamic World: A Unified Perspective on Temporal Perception in Large Language Models</h4><p class="pub-venue"><span class="venue">ACL 2026</span></p></article>
@@ -313,9 +352,9 @@
         <h2 id="service-heading">Service &amp; More <span class="section-kicker">Community and collaboration</span></h2>
 
         <div class="kv"><div class="kv-key">Area Chair</div><div class="kv-value"><strong>ACL Rolling Review</strong> · ARR team member</div></div>
-        <div class="kv"><div class="kv-key">Reviewer</div><div class="kv-value">ACL · EMNLP · NAACL · NeurIPS · AAAI · CIKM · CCKS · KBS · ESWA</div></div>
+        <div class="kv"><div class="kv-key">Reviewer</div><div class="kv-value">ACL · EMNLP · NAACL · NeurIPS · WWW · AAAI · CIKM · CCKS · KBS · ESWA</div></div>
         <div class="kv"><div class="kv-key">Community</div><div class="kv-value">Student Committee Member, MLNLP</div></div>
-        <div class="kv"><div class="kv-key">Methods</div><div class="kv-value">GRPO and RLHF post-training · Multi-turn tool-use agents · Verifiable reward design · Large-scale evaluation and regression · Hybrid retrieval · SAE and probing analysis</div></div>
+        <div class="kv"><div class="kv-key">Methods</div><div class="kv-value">GRPO and RLHF post-training · Multi-turn tool-use agents · Verifiable reward design · Harbor task synthesis · Large-scale evaluation and regression · Hybrid retrieval · Probing analysis</div></div>
         <div class="kv"><div class="kv-key">Blog</div><div class="kv-value"><a href="/blog/">GuguMelon's Blog</a> collects technical notes and essays since 2018; it is mostly in Chinese.</div></div>
         <div class="kv"><div class="kv-key">Collaborate</div><div class="kv-value">I welcome conversations and collaborations on <strong>credit assignment in post-training</strong>, <strong>self-improving agents</strong>, and <strong>verifiable rewards</strong>.</div></div>
       </div>
@@ -325,7 +364,7 @@
   <footer>
     <div class="wrap footer-row">
       <p>© 2026 Yuhang Tian · <span lang="zh-CN">田宇航</span></p>
-      <p>Updated August 2026</p>
+      <p>Updated December 2026</p>
     </div>
   </footer>
 </body>

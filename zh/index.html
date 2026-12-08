@@ -122,13 +122,11 @@
         <article class="theme">
           <h3><span class="number">01</span>让失败自动进入下一轮训练</h3>
           <p>
-            线上失败日志往往停留在分析阶段，难以转化为训练数据。我构建
-            <a class="work-link" data-work="badcase">Bad Case 自动修复</a>闭环：
-            以首错定位和模式聚类归纳问题，由修复 Agent 生成 Grader 与训练方案，再自动触发训练和双轨回归。
-            单类失败仅使用<strong>8 条自动挖掘数据</strong>，目标失败占比从
-            <span class="metric">39.5% 降至 2.0%</span>。
-            <a class="work-link" data-work="harness">Zero Auto Harness</a>把同一思路延伸到 Agent 外部系统：
-            冻结基座模型，依据执行反馈演化工具与中间件。
+            线上执行日志往往停留在分析阶段，难以转化为可持续的训练与评测资产。我构建了
+            <a class="work-link" data-work="badcase">Bad Case 自动修复</a>闭环，覆盖筛选归因、自动 Grader、Token Mask 训练与回归评测，小 Batch 仅
+            <strong>8 条输入</strong>即达约 <span class="metric">99%</span> 修复率；构建面向 AI Coding 的
+            <a class="work-link" data-work="traj2task">Trajectory2Task</a> 合成链路，将真实回流轨迹转化为可验证的 Harbor Task；并在
+            <a class="work-link" data-work="harness">Auto Harness</a> 中将同一思路延伸至 Agent 外部系统，冻结基座模型、基于轨迹与执行反馈演化工具与中间件。
           </p>
         </article>
 
@@ -136,10 +134,11 @@
           <h3><span class="number">02</span>可验证奖励与细粒度信用分配</h3>
           <p>
             程序化验证能回答「对不对」，却未必指出「错在哪里」。在
-            <a class="work-link" data-work="toolagent">ToolAgent-RL</a>中，我把多轮工具调用轨迹拆成
-            <span class="metric">6,498</span> 个状态—动作决策，并分别验证协议、工具路由与参数。
-            在 Bad Case 闭环中，Token-level Advantage Mask 将序列级优势聚焦到违规 token，
-            专项指标较无 Mask 方案提高约<strong>7 个百分点</strong>，同时尽量保留原本正确的片段。
+            <a class="work-link" data-work="factor">FACTOR</a>（AAAI 2027）中，我们以时序差分估计每步动作贡献，并在均值守恒下按环境反馈重分配动作内 token 权重。在
+            <a class="work-link" data-work="toolagent">ToolAgent-RL</a> 中，我将多轮工具调用轨迹拆为
+            <span class="metric">6,498</span> 个状态—动作对并设计可验证奖励，将 Qwen2.5-1.5B 测试通过率从
+            <span class="metric">87.2% 提升至 98.7%</span>。在 Bad Case 闭环中，Token Mask 仅在违规位置保留梯度、不惩罚合法输出，JSON 同数据 20 步训练较整段奖惩提升
+            <span class="metric">+13.89 pp</span>。
           </p>
         </article>
 
@@ -177,30 +176,33 @@
           <div class="job-role">大模型研究工程师</div>
 
           <div class="work">
-            <div class="work-title">Bad Case 自动修复 <span class="role-badge">端到端负责</span></div>
+            <div class="work-title">回流 Bad Case 自动修复 <span class="role-badge">端到端负责</span></div>
             <p>
-              <strong>问题：</strong>高频线上失败依赖人工定位和逐类修补，难以规模化。
-              <strong>方法：</strong>构建「发现—诊断—修复—训练—评测」闭环，覆盖首错定位、模式聚类、
-              修复 Agent、自动 Grader、Token-level Advantage Mask 与回归评测。
+              <strong>方法：</strong>负责筛选、归因、数据构造与训测全链路并支持多轮迭代。自动生成可执行 Grader 计算 GRPO 组内优势，通过
+              <strong>Token Mask</strong> 仅在违规位置保留梯度、不惩罚合法输出，并在 rollout 中自动发现新问题；针对组内「全错同分」致优势归零，对首个错误 Token 执行负优势补偿，系统对照数据占比、On/Off-policy 与 Batch Size 锁定最优配置。
             </p>
             <p>
-              <strong>结果：</strong>纯 JSON 规范性从 <span class="metric">77.53% 提升至 99.78%</span>，
-              目标失败占比从 <span class="metric">39.5% 降至 2.0%</span>；
-              Mask 方案较无 Mask 方案高约 <span class="metric">7 个百分点</span>，9 项通用能力宏平均无退化。
+              <strong>结果：</strong>小 Batch 实验仅 <span class="metric">8 条输入</span>即达约 <span class="metric">99%</span> 修复率；JSON 专项同数据 20 步训练下，修复率由整段奖惩的 <span class="metric">85.78% 提至 99.67%（+13.89 pp）</span>；多 Case 联合训练在通用评测上无退化，已在 JSON/Markdown 遵循、重复输出与工具调用错误等场景验证有效。
             </p>
           </div>
 
           <div class="work">
-            <div class="work-title">Zero Auto Harness</div>
+            <div class="work-title">AI Coding 场景 Trajectory2Task 自动化合成</div>
             <p>
-              <strong>问题：</strong>Agent 的工具和中间件通常依赖人工设计，容易针对评测集过拟合。
-              <strong>方法：</strong>固定基座模型，从仅含 <code>run_shell_command</code> 的最小 Harness 出发，
-              用 work / evolve 双 Agent 根据执行轨迹演化 Tool Implementation 与 Middleware，
-              再以全局泛化约束和分轨复评测筛选候选方案。
+              <strong>方法：</strong>面向线上 AI Coding 回流轨迹构建端到端 <strong>Trajectory2Task</strong> 自动合成链路，覆盖数据预处理、轨迹筛选、环境恢复、任务合成与沙盒验证。结合结构特征与 LLM 质量/安全门禁，同时覆盖跨轮 Bad Case 与高质量工程轨迹；基于初始/终态快照还原工作区、聚合多轮需求并自动生成黑盒验收脚本与参考解。前置 <strong>Baseline=0 &amp; Oracle=1</strong> 沙盒双门禁拦截低质题，结合多轮 Rollout <strong>Pass@k</strong> 量化区分度，并通过自动返修与落盘审计保障离线自洽、抗作弊。
             </p>
             <p>
-              <strong>结果：</strong>固定 GPT-5.4、经过 5 轮演化，SWE-bench Verified 500-task Pass@1 从
-              <span class="metric">51.8% 提升至 61.0%</span>。
+              <strong>结果：</strong>接入 <span class="metric">16 万+</span> 回流轨迹并搭建交互式分析看板；兼顾高质量工程轨迹后，有效任务召回率由 <span class="metric">26% 提至 53%（+27 pp）</span>；经离线预筛与同源隔离切分，规模化构建 <span class="metric">千余道</span> Harbor 任务，支撑代码 Agent 评测与 RL 训练。
+            </p>
+          </div>
+
+          <div class="work">
+            <div class="work-title">Auto Harness｜固定模型的 Harness 自进化</div>
+            <p>
+              <strong>方法：</strong>从仅含 Shell 的最小 Harness 出发，构建 Work/Evolve 双 Agent 闭环，基于轨迹与执行反馈自动演化、复评并保留组件改动。在组件与运行期记忆写入处引入<strong>泛化闸门</strong>（强制带适用条件）防过拟合；实现 <code>repo_verify</code> 测试工具及验证失败时<strong>拦截结束动作</strong>的中间件，分离演化结构类与指导类组件并同任务复评整合。
+            </p>
+            <p>
+              <strong>结果：</strong>固定 GPT-5.4（50 题演化、450 题留出评估），经 <span class="metric">5 轮演化</span>，留出集得分由 <span class="metric">51.6% 提至 60.4%（+8.8 pp）</span>。
             </p>
           </div>
         </article>
@@ -259,12 +261,19 @@
       <div class="wrap">
         <h2 id="pub-title">论文 <span class="section-kicker" lang="en">Publications</span></h2>
         <p class="section-intro">
-          共 13 篇，其中第一 / 共同第一作者 4 篇。完整列表见
+          共 19 篇，其中第一 / 共同第一作者 5 篇。完整列表见
           <a href="https://scholar.google.com/citations?user=r6HvwsEAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>。
           * 表示共同第一作者。
         </p>
 
         <div class="year-label">第一 / 共同第一作者</div>
+
+        <article class="publication" data-work="factor">
+          <div class="pub-title">How Much, Then Where: Credit-Conserving Action-to-Token Allocation for Multi-Turn Agent Reinforcement Learning</div>
+          <div class="pub-authors"><span class="me">Yuhang Tian*</span>, et al.</div>
+          <div class="pub-venue"><span class="venue">AAAI 2027</span>｜共同第一作者</div>
+          <p class="pub-note">提出多轮 Agent RL 方法 FACTOR，以时序差分估计动作贡献，并在均值守恒下按环境反馈分配 token 权重；在 Qwen2.5-7B 上较 SERL 基线于 ALFWorld/WebShop/ScienceWorld 成功率分别提升 2.2/2.4/4.2 pp。</p>
+        </article>
 
         <article class="publication" data-work="selfg">
           <div class="pub-title">Subgraph-Guided Executable Logical Form Generation for Knowledge Base Question Answering</div>
@@ -296,6 +305,26 @@
 
         <div class="year-label">合作论文</div>
         <div class="compact-publications">
+          <article class="publication">
+            <div class="pub-title">TRIAD: Knowledge Conflict Resolution in RAG</div>
+            <div class="pub-venue"><span class="venue">EMNLP 2026</span></div>
+          </article>
+          <article class="publication">
+            <div class="pub-title">PruneTIR: Inference-Time Tool Call Pruning for Tool-Integrated Reasoning</div>
+            <div class="pub-venue"><span class="venue">EMNLP 2026</span></div>
+          </article>
+          <article class="publication">
+            <div class="pub-title">EGR-FV: Debiased Fact Verification via Counterfactual Necessity</div>
+            <div class="pub-venue"><span class="venue">EMNLP 2026</span></div>
+          </article>
+          <article class="publication">
+            <div class="pub-title">CHRONOEXPERT: Temporal Mixture-of-Experts for Knowledge Editing</div>
+            <div class="pub-venue"><span class="venue">EMNLP 2026</span></div>
+          </article>
+          <article class="publication">
+            <div class="pub-title">ECO-Mem: Event-Centric Organization for Long-Term Memory</div>
+            <div class="pub-venue"><span class="venue">EMNLP 2026</span></div>
+          </article>
           <article class="publication">
             <div class="pub-title">A Fact-Checking Framework with Denoising Evidence Retrieval and LLM-Based Debate Verification</div>
             <div class="pub-venue"><span class="venue">WWW 2026</span></div>
@@ -346,7 +375,7 @@
         </div>
         <div class="kv">
           <div class="kv-key">审稿人</div>
-          <div class="kv-value">ACL · EMNLP · NAACL · NeurIPS · AAAI · CIKM · CCKS · KBS · ESWA</div>
+          <div class="kv-value">ACL · EMNLP · NAACL · NeurIPS · WWW · AAAI · CIKM · CCKS · KBS · ESWA</div>
         </div>
         <div class="kv">
           <div class="kv-key">社区</div>
@@ -354,7 +383,7 @@
         </div>
         <div class="kv">
           <div class="kv-key">技术方向</div>
-          <div class="kv-value">GRPO / RLHF 后训练 · 多轮工具调用 Agent · 可验证奖励与信用分配 · 大规模评测与回归 · RAG 与混合检索 · SAE / Probing 表征分析</div>
+          <div class="kv-value">GRPO / RLHF 后训练 · 多轮工具调用 Agent · 可验证奖励与信用分配 · Trajectory2Task / Harbor 任务合成 · 大规模评测与回归 · RAG 与混合检索 · Probing 表征分析</div>
         </div>
         <div class="kv">
           <div class="kv-key">博客</div>
@@ -371,7 +400,7 @@
   <footer>
     <div class="wrap footer-row">
       <div>© 2026 田宇航 <span lang="en">Yuhang Tian</span></div>
-      <div>最后更新：2026 年 8 月</div>
+      <div>最后更新：2026 年 12 月</div>
     </div>
   </footer>
 </body>

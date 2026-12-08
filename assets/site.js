@@ -35,8 +35,10 @@
     graphkbqa: {
       paper: "https://aclanthology.org/2024.findings-emnlp.699/",
     },
+    factor: {},
     toolagent: {},
     badcase: {},
+    traj2task: {},
     harness: {},
   };
 
