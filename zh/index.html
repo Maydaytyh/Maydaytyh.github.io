@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>田宇航｜大模型后训练与 Agent 自进化研究</title>
   <meta name="description" content="田宇航，北京理工大学计算机学院博士研究生、美团 LongCat 基座团队研究工程师，研究大模型后训练、可验证强化学习、Agent 自进化与结构化推理。">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fcfcfa">
 
   <link rel="canonical" href="https://maydaytyh.github.io/zh/">
   <link rel="alternate" hreflang="en" href="https://maydaytyh.github.io/">
@@ -69,6 +69,15 @@
   }
   </script>
 
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/site.js" defer></script>
 </head>
@@ -84,7 +93,13 @@
       <a href="#pub">论文</a>
       <a href="#misc">其他</a>
       <a class="navblog" href="/blog/">Blog ↗</a>
-      <a class="lang-switch" href="/" lang="en" hreflang="en" aria-label="切换至英文版">English</a>
+      <div class="nav-controls">
+        <a class="lang-switch" href="/" lang="en" hreflang="en" aria-label="切换至英文版">EN</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -111,7 +126,13 @@
           </p>
         </div>
 
-        <div class="profile-links" id="profile-links"></div>
+        <div class="profile-links" id="profile-links">
+          <a href="mailto:maydaytyh@gmail.com">邮箱</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://scholar.google.com/citations?user=r6HvwsEAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://github.com/Maydaytyh" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
       </div>
     </header>
 
@@ -276,30 +297,30 @@
         </article>
 
         <article class="publication" data-work="selfg">
-          <div class="pub-title">Subgraph-Guided Executable Logical Form Generation for Knowledge Base Question Answering</div>
+          <div class="pub-title"><a href="https://aclanthology.org/2026.findings-acl.177/" target="_blank" rel="noopener noreferrer">Subgraph-Guided Executable Logical Form Generation for Knowledge Base Question Answering</a></div>
           <div class="pub-authors"><span class="me">Yuhang Tian</span>, et al.</div>
-          <div class="pub-venue"><span class="venue">ACL 2026</span>｜第一作者</div>
+          <div class="pub-venue"><span class="venue">ACL 2026</span>｜第一作者 <a class="pub-inline-link" href="https://aclanthology.org/2026.findings-acl.177/" target="_blank" rel="noopener noreferrer">[论文]</a></div>
           <p class="pub-note">提出 SELF-KBQA：以结构感知子图检索和 token 预算证据压缩，为可执行逻辑形式生成提供紧凑上下文。</p>
         </article>
 
         <article class="publication" data-work="compkbqa">
-          <div class="pub-title">CompKBQA: Component-wise Task Decomposition for Knowledge Base Question Answering</div>
+          <div class="pub-title"><a href="https://aclanthology.org/2025.emnlp-main.16/" target="_blank" rel="noopener noreferrer">CompKBQA: Component-wise Task Decomposition for Knowledge Base Question Answering</a></div>
           <div class="pub-authors"><span class="me">Yuhang Tian</span>, et al.</div>
-          <div class="pub-venue"><span class="venue">EMNLP 2025</span>｜第一作者</div>
+          <div class="pub-venue"><span class="venue">EMNLP 2025</span>｜第一作者 <a class="pub-inline-link" href="https://aclanthology.org/2025.emnlp-main.16/" target="_blank" rel="noopener noreferrer">[论文]</a></div>
           <p class="pub-note">将逻辑形式生成分解为骨架、主题实体、关系与完整形式四个子任务，并用 R³ 动态检索知识库信息。</p>
         </article>
 
         <article class="publication" data-work="grvkbqa">
-          <div class="pub-title">GRV-KBQA: A Three-Stage Framework for Knowledge Base Question Answering with Decoupled Logical Structure, Semantic Grounding and Structure-Aware Validation</div>
+          <div class="pub-title"><a href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">GRV-KBQA: A Three-Stage Framework for Knowledge Base Question Answering with Decoupled Logical Structure, Semantic Grounding and Structure-Aware Validation</a></div>
           <div class="pub-authors"><span class="me">Yuhang Tian*</span>, Pan Yang*, et al.</div>
-          <div class="pub-venue"><span class="venue">EMNLP 2025</span>｜共同第一作者</div>
+          <div class="pub-venue"><span class="venue">EMNLP 2025</span>｜共同第一作者 <a class="pub-inline-link" href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">[论文]</a></div>
           <p class="pub-note">解耦逻辑结构生成、语义落地与结构感知验证，以知识库约束过滤不可执行或结构不一致的候选。</p>
         </article>
 
         <article class="publication" data-work="graphkbqa">
-          <div class="pub-title">Augmenting Reasoning Capabilities of LLMs with Graph Structures in Knowledge Base Question Answering</div>
+          <div class="pub-title"><a href="https://aclanthology.org/2024.findings-emnlp.699/" target="_blank" rel="noopener noreferrer">Augmenting Reasoning Capabilities of LLMs with Graph Structures in Knowledge Base Question Answering</a></div>
           <div class="pub-authors"><span class="me">Yuhang Tian</span>, et al.</div>
-          <div class="pub-venue"><span class="venue">EMNLP 2024</span>｜第一作者</div>
+          <div class="pub-venue"><span class="venue">EMNLP 2024</span>｜第一作者 <a class="pub-inline-link" href="https://aclanthology.org/2024.findings-emnlp.699/" target="_blank" rel="noopener noreferrer">[论文]</a></div>
           <p class="pub-note">以无监督两阶段排序器和图上多跳束搜索检索推理路径，在 GrailQA zero-shot 上提升 8.1 EM。</p>
         </article>
 
@@ -359,7 +380,7 @@
           </article>
           <article class="publication">
             <div class="pub-title">A Framework of Knowledge Graph-Enhanced Large Language Model Based on Global Planning</div>
-            <div class="pub-venue"><span class="venue">IEEE TKDE</span>｜期刊</div>
+            <div class="pub-venue"><span class="venue">IEEE TKDE</span></div>
           </article>
         </div>
       </div>

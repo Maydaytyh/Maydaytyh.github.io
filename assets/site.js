@@ -1,26 +1,9 @@
 (() => {
   "use strict";
 
-  const isChinese = document.documentElement.lang.toLowerCase().startsWith("zh");
+  const root = document.documentElement;
+  const isChinese = root.lang.toLowerCase().startsWith("zh");
   const locale = isChinese ? "zh" : "en";
-
-  const profileLinks = [
-    {
-      id: "email",
-      label: { en: "Email", zh: "邮箱" },
-      href: "mailto:maydaytyh@gmail.com",
-    },
-    {
-      id: "scholar",
-      label: { en: "Google Scholar", zh: "Google Scholar" },
-      href: "https://scholar.google.com/citations?user=r6HvwsEAAAAJ",
-    },
-    {
-      id: "github",
-      label: { en: "GitHub", zh: "GitHub" },
-      href: "https://github.com/Maydaytyh",
-    },
-  ];
 
   const workLinks = {
     selfg: {
@@ -42,92 +25,74 @@
     harness: {},
   };
 
-  const resourceLabels = {
-    en: {
-      paper: "Paper",
-      code: "Code",
-      project: "Project",
-      slides: "Slides",
-      demo: "Demo",
-    },
-    zh: {
-      paper: "论文",
-      code: "代码",
-      project: "项目页",
-      slides: "幻灯片",
-      demo: "演示",
-    },
+  // Theme management
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const themeToggle = document.getElementById("theme-toggle");
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const applyTheme = (theme, persist) => {
+    root.dataset.theme = theme;
+    if (themeMeta) {
+      themeMeta.setAttribute("content", theme === "dark" ? "#131416" : "#fcfcfa");
+    }
+    if (themeToggle) {
+      const nextLabel =
+        theme === "dark"
+          ? isChinese
+            ? "切换至浅色模式"
+            : "Switch to light mode"
+          : isChinese
+          ? "切换至深色模式"
+          : "Switch to dark mode";
+      themeToggle.setAttribute("aria-label", nextLabel);
+      themeToggle.setAttribute("title", nextLabel);
+      themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+    }
+    if (persist) {
+      try {
+        localStorage.setItem("theme", theme);
+      } catch (_) {}
+    }
   };
 
-  const profileContainer = document.getElementById("profile-links");
-  if (profileContainer) {
-    profileLinks
-      .filter((item) => item.href)
-      .forEach((item, index) => {
-        if (index) {
-          const separator = document.createElement("span");
-          separator.className = "sep";
-          separator.setAttribute("aria-hidden", "true");
-          separator.textContent = "·";
-          profileContainer.appendChild(separator);
-        }
+  const initialTheme =
+    root.dataset.theme || (mediaQuery.matches ? "dark" : "light");
+  applyTheme(initialTheme, false);
 
-        const link = document.createElement("a");
-        link.href = item.href;
-        link.textContent = item.label[locale];
-        if (!item.href.startsWith("mailto:")) {
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-        }
-        profileContainer.appendChild(link);
-      });
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(next, true);
+    });
   }
 
-  document.querySelectorAll(".publication[data-work]").forEach((publication) => {
-    const links = workLinks[publication.dataset.work];
-    if (!links) return;
-
-    const available = Object.entries(links).filter(([, href]) => href);
-    if (!available.length) return;
-
-    const row = document.createElement("div");
-    row.className = "pub-links";
-    row.setAttribute("aria-label", isChinese ? "论文资源" : "Publication resources");
-
-    available.forEach(([kind, href], index) => {
-      if (index) {
-        const separator = document.createElement("span");
-        separator.className = "sep";
-        separator.setAttribute("aria-hidden", "true");
-        separator.textContent = "|";
-        row.appendChild(separator);
-      }
-
-      const link = document.createElement("a");
-      link.href = href;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = resourceLabels[locale][kind] || kind;
-      row.appendChild(link);
-    });
-
-    publication.appendChild(row);
+  mediaQuery.addEventListener("change", (event) => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem("theme");
+    } catch (_) {}
+    if (!saved) {
+      applyTheme(event.matches ? "dark" : "light", false);
+    }
   });
 
+  // Enhance inline work links
   document.querySelectorAll(".work-link[data-work]").forEach((element) => {
     const links = workLinks[element.dataset.work] || {};
     const href = links.paper || links.project || links.code;
-    if (href) {
+    if (href && element.tagName === "A") {
       element.href = href;
       element.target = "_blank";
       element.rel = "noopener noreferrer";
       return;
     }
-
-    element.removeAttribute("href");
-    element.classList.add("no-link");
+    if (!href) {
+      element.removeAttribute("href");
+      element.classList.add("no-link");
+    }
   });
 
+  // Preserve anchor hash across language toggle
   const languageSwitch = document.querySelector(".lang-switch");
   if (languageSwitch) {
     languageSwitch.addEventListener("click", () => {

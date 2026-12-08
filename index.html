@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fcfcfa">
   <title>Yuhang Tian | LLM Post-training and Verifiable Reasoning</title>
   <meta name="description" content="Yuhang Tian is a Ph.D. student at Beijing Institute of Technology and a research engineer on Meituan's LongCat foundation-model team, working on LLM post-training, verifiable rewards, credit assignment, and self-improving agents.">
   <link rel="canonical" href="https://maydaytyh.github.io/">
@@ -31,6 +31,15 @@
   <meta name="twitter:image" content="https://maydaytyh.github.io/assets/og-home.jpg">
   <meta name="twitter:image:alt" content="Yuhang Tian — LLM Post-training and Verifiable Reasoning">
 
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/assets/site.css">
   <script type="application/ld+json">
   {
@@ -72,7 +81,13 @@
       <a href="#pub">Publications</a>
       <a href="#misc">Service</a>
       <a class="navblog" href="/blog/">Blog</a>
-      <a class="lang-switch" href="/zh/" lang="zh-CN" hreflang="zh-CN" aria-label="阅读中文版">中文</a>
+      <div class="nav-controls">
+        <a class="lang-switch" href="/zh/" lang="zh-CN" hreflang="zh-CN" aria-label="阅读中文版">中文</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -100,7 +115,13 @@
         </p>
       </div>
 
-      <div class="profile-links" id="profile-links"></div>
+      <div class="profile-links" id="profile-links">
+        <a href="mailto:maydaytyh@gmail.com">Email</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://scholar.google.com/citations?user=r6HvwsEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://github.com/Maydaytyh" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </div>
   </header>
 
@@ -300,30 +321,30 @@
         </article>
 
         <article class="publication" data-work="selfg">
-          <h4 class="pub-title">Subgraph-Guided Executable Logical Form Generation for Knowledge Base Question Answering</h4>
+          <h4 class="pub-title"><a href="https://aclanthology.org/2026.findings-acl.177/" target="_blank" rel="noopener noreferrer">Subgraph-Guided Executable Logical Form Generation for Knowledge Base Question Answering</a></h4>
           <p class="pub-authors"><span class="me">Yuhang Tian</span>, Dandan Song, Zhijing Wu, et al.</p>
-          <p class="pub-venue"><span class="venue">ACL 2026</span> · First author</p>
+          <p class="pub-venue"><span class="venue">ACL 2026</span> · First author <a class="pub-inline-link" href="https://aclanthology.org/2026.findings-acl.177/" target="_blank" rel="noopener noreferrer">[Paper]</a></p>
           <p class="pub-note">SELF-KBQA retrieves structurally aligned subgraphs, condenses them under a token budget, and generates executable logical forms.</p>
         </article>
 
         <article class="publication" data-work="compkbqa">
-          <h4 class="pub-title">CompKBQA: Component-wise Task Decomposition for Knowledge Base Question Answering</h4>
+          <h4 class="pub-title"><a href="https://aclanthology.org/2025.emnlp-main.16/" target="_blank" rel="noopener noreferrer">CompKBQA: Component-wise Task Decomposition for Knowledge Base Question Answering</a></h4>
           <p class="pub-authors"><span class="me">Yuhang Tian</span>, Dandan Song, Zhijing Wu, et al.</p>
-          <p class="pub-venue"><span class="venue">EMNLP 2025</span> · First author</p>
+          <p class="pub-venue"><span class="venue">EMNLP 2025</span> · First author <a class="pub-inline-link" href="https://aclanthology.org/2025.emnlp-main.16/" target="_blank" rel="noopener noreferrer">[Paper]</a></p>
           <p class="pub-note">A component-wise framework that learns skeleton, entity, relation, and logical-form subtasks and retrieves knowledge dynamically with R³.</p>
         </article>
 
         <article class="publication" data-work="grvkbqa">
-          <h4 class="pub-title">GRV-KBQA: A Three-Stage Framework for Knowledge Base Question Answering with Decoupled Logical Structure, Semantic Grounding and Structure-Aware Validation</h4>
+          <h4 class="pub-title"><a href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">GRV-KBQA: A Three-Stage Framework for Knowledge Base Question Answering with Decoupled Logical Structure, Semantic Grounding and Structure-Aware Validation</a></h4>
           <p class="pub-authors"><span class="me">Yuhang Tian</span>, et al.</p>
-          <p class="pub-venue"><span class="venue">EMNLP 2025</span> · Co-first author</p>
+          <p class="pub-venue"><span class="venue">EMNLP 2025</span> · Co-first author <a class="pub-inline-link" href="https://aclanthology.org/2025.findings-emnlp.141/" target="_blank" rel="noopener noreferrer">[Paper]</a></p>
           <p class="pub-note">Separates structure generation, semantic grounding, and validation; structure-aware filtering removes 90% of invalid candidates.</p>
         </article>
 
         <article class="publication" data-work="graphkbqa">
-          <h4 class="pub-title">Augmenting Reasoning Capabilities of LLMs with Graph Structures in Knowledge Base Question Answering</h4>
+          <h4 class="pub-title"><a href="https://aclanthology.org/2024.findings-emnlp.699/" target="_blank" rel="noopener noreferrer">Augmenting Reasoning Capabilities of LLMs with Graph Structures in Knowledge Base Question Answering</a></h4>
           <p class="pub-authors"><span class="me">Yuhang Tian</span>, et al.</p>
-          <p class="pub-venue"><span class="venue">EMNLP 2024</span> · First author</p>
+          <p class="pub-venue"><span class="venue">EMNLP 2024</span> · First author <a class="pub-inline-link" href="https://aclanthology.org/2024.findings-emnlp.699/" target="_blank" rel="noopener noreferrer">[Paper]</a></p>
           <p class="pub-note">Combines an unsupervised two-stage ranker with multi-hop graph beam search, improving GrailQA zero-shot performance by 8.1 EM.</p>
         </article>
 
@@ -342,7 +363,7 @@
           <article class="publication"><h4 class="pub-title">Detecting Hallucination in Large Language Models Through Deep Internal Representation Analysis</h4><p class="pub-venue"><span class="venue">IJCAI 2025</span></p></article>
           <article class="publication"><h4 class="pub-title">A Framework of Knowledge Graph-Enhanced Large Language Model Based on Question Decomposition and Atomic Retrieval</h4><p class="pub-venue"><span class="venue">EMNLP 2024</span></p></article>
           <article class="publication"><h4 class="pub-title">Span-Pair Interaction and Tagging for Dialogue-Level Aspect-Based Sentiment Quadruple Analysis</h4><p class="pub-venue"><span class="venue">WWW 2024</span></p></article>
-          <article class="publication"><h4 class="pub-title">A Framework of Knowledge Graph-Enhanced Large Language Model Based on Global Planning</h4><p class="pub-venue"><span class="venue">IEEE Transactions on Knowledge and Data Engineering</span></p></article>
+          <article class="publication"><h4 class="pub-title">A Framework of Knowledge Graph-Enhanced Large Language Model Based on Global Planning</h4><p class="pub-venue"><span class="venue">IEEE TKDE</span></p></article>
         </div>
       </div>
     </section>
